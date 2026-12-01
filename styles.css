@@ -1,2 +1,23 @@
-/* placeholder - will replace */
-body { background: #07060c; color: #fff; }
+:root {
+            --black: #07060c;
+            --dark: #12101c;
+            --gray: #1c1830;
+            --gold: #ff4d00;
+            --gold-light: #ff8a3d;
+            --accent: #ff2bd6;
+            --accent-2: #00e5ff;
+            --white: #ffffff;
+            --text: #f4f0ff;
+            --text-muted: #b4a8d4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--black);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
