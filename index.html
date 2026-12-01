@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutbolX | Academia Internacional de Fútbol</title>
+<meta name="description" content="FutbolX: academia internacional de fútbol. Minijuego de penaltis realista.">
+<meta name="theme-color" content="#07060c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--black:#07060c; --dark:#12101c; --gray:#1c1830; --gold:#ff4d00;
+--gold-light:#ff8a3d; --white:#fff; --text:#f4f0ff; --text-muted:#b4a8d4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+font-family:'Inter',system-ui,sans-serif; background:var(--black); color:var(--text);
+line-height:1.6; min-height:100vh;
+}
+.wrap { max-width:900px; margin:0 auto; padding:1.5rem 1.2rem 3rem; }
+.logo {
+font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700;
+color:var(--gold); text-decoration:none;
+}
+.logo span { color:var(--white); }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; padding-top:.5rem; }
+.badge {
+display:inline-block; background:rgba(255,77,0,.12); border:1px solid rgba(255,77,0,.3);
+color:var(--gold); padding:.35rem .9rem; border-radius:50px; font-size:.8rem;
+font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:1rem;
+}
+h1 {
+font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.6rem);
+color:var(--white); margin-bottom:.6rem;
+}
+.lead { color:var(--text-muted); margin-bottom:1.8rem; max-width:560px; }
+.panel {
+background:var(--gray); border:1px solid rgba(255,255,255,.08);
+border-radius:16px; padding:1.5rem 1.2rem; margin-bottom:1.5rem;
+}
+.team-select-row {
+display:flex; align-items:flex-end; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem;
+}
+.team-select-row label { display:block; color:var(--text-muted); font-size:.85rem; margin-bottom:.35rem; text-align:left; }
+.team-select-row select {
+min-width:180px; padding:.75rem 1rem; border-radius:8px; background:var(--dark);
+border:1px solid rgba(255,255,255,.12); color:var(--white); font-family:inherit; font-size:.95rem;
+}
+.team-select-row .vs {
+font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700;
+color:var(--gold); padding-bottom:.5rem;
+}
+.penalty-diff { display:flex; gap:.5rem; justify-content:center; margin-bottom:1.2rem; flex-wrap:wrap; }
+.penalty-diff button {
+background:var(--dark); border:1px solid rgba(255,255,255,.12); color:var(--text-muted);
+padding:.45rem 1rem; border-radius:8px; cursor:pointer; font-family:inherit; font-size:.88rem; font-weight:600;
+}
+.penalty-diff button.active, .penalty-diff button:hover {
+background:var(--gold); color:var(--black); border-color:var(--gold);
+}
+.btn {
+display:inline-flex; align-items:center; gap:.4rem; padding:.9rem 1.6rem; border-radius:8px;
+font-weight:600; font-size:1rem; border:none; cursor:pointer; font-family:inherit;
+text-decoration:none;
+}
+.btn-primary { background:var(--gold); color:var(--black); }
+.btn-primary:hover { background:var(--gold-light); }
+.btn-outline { background:transparent; color:var(--gold); border:1.5px solid var(--gold); }
+.penalty-scoreboard {
+display:flex; align-items:center; justify-content:center; gap:1rem; margin-bottom:.4rem; flex-wrap:wrap;
+}
+.ps-team { font-weight:700; color:var(--white); font-size:1rem; min-width:90px; }
+.ps-score {
+font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:var(--gold); letter-spacing:2px;
+}
+.penalty-info { color:var(--text-muted); font-size:.88rem; margin-bottom:.5rem; text-align:center; }
+.penalty-stage { position:relative; max-width:780px; margin:0 auto; }
+#penaltyCanvas {
+width:100%; max-width:780px; height:auto; border-radius:14px; background:#041a0c;
+border:1px solid rgba(255,77,0,.3); cursor:crosshair; display:block; margin:0 auto;
+touch-action:none; box-shadow:0 18px 50px rgba(0,0,0,.55);
+}
+.penalty-hud { position:absolute; left:12px; bottom:14px; pointer-events:none; z-index:2; }
+.hud-power {
+width:18px; height:120px; background:rgba(0,0,0,.55); border-radius:10px;
+border:1px solid rgba(255,255,255,.15); overflow:hidden; position:relative; opacity:.35;
+}
+.hud-power-fill {
+position:absolute; bottom:0; left:0; right:0; height:0%;
+background:linear-gradient(0deg,#22c55e,#eab308 55%,#ef4444);
+}
+.hud-power span {
+position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+writing-mode:vertical-rl; transform:rotate(180deg); font-size:.58rem; font-weight:800;
+letter-spacing:1px; color:rgba(255,255,255,.5);
+}
+.penalty-controls { margin-top:.9rem; display:flex; flex-direction:column; align-items:center; gap:.6rem; text-align:center; }
+.penalty-controls p { color:var(--text-muted); font-size:.88rem; max-width:580px; line-height:1.45; }
+.penalty-result {
+margin-top:.85rem; padding:1rem 1.1rem; border-radius:12px;
+background:rgba(255,77,0,.12); border:1px solid rgba(255,77,0,.3);
+color:var(--white); font-size:1.1rem; font-weight:600; text-align:center;
+}
+.penalty-shots {
+display:flex; justify-content:center; gap:.4rem; margin:.4rem 0 .7rem; flex-wrap:wrap; align-items:center;
+}
+.shot-dot {
+width:12px; height:12px; border-radius:50%;
+background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+}
+.shot-dot.goal { background:#22c55e; border-color:#16a34a; box-shadow:0 0 8px rgba(34,197,94,.55); }
+.shot-dot.miss { background:#ef4444; border-color:#dc2626; }
+.shot-dot.pending { background:rgba(255,255,255,.05); }
+.shot-sep { width:10px; height:2px; background:rgba(255,255,255,.15); border-radius:2px; }
+.power-bar-wrap { display:none !important; }
+footer { text-align:center; color:var(--text-muted); font-size:.85rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.06); }
+footer a { color:var(--gold); }
+@media (max-width:600px) {
+.team-select-row { flex-direction:column; align-items:stretch; }
+.team-select-row .vs { text-align:center; padding:0; }
+.team-select-row select { min-width:0; width:100%; }
+.hud-power { height:90px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="#">Futbol<span>X</span></a>
+<span style="color:var(--text-muted);font-size:.85rem;">Academia Internacional</span>
+</header>
+<span class="badge">Minijuego</span>
+<h1>Penaltis</h1>
+<p class="lead">Elige tu equipo y el rival. Vista desde detrás del lanzador: carrera, potencia, efecto y portero reactivo.</p>
+<div class="panel penalty-setup" id="penaltySetup">
+<div class="team-select-row">
+<div>
+<label for="myTeamSelect">Tu equipo</label>
+<select id="myTeamSelect" aria-label="Elige tu equipo"></select>
+</div>
+<div class="vs" aria-hidden="true">VS</div>
+<div>
+<label for="rivalTeamSelect">Rival</label>
+<select id="rivalTeamSelect" aria-label="Elige el equipo rival"></select>
+</div>
+</div>
+<div class="penalty-diff" id="penaltyDiff" role="group" aria-label="Dificultad">
+<button type="button" data-diff="easy" onclick="setPenaltyDiff('easy')">Fácil</button>
+<button type="button" data-diff="normal" class="active" onclick="setPenaltyDiff('normal')">Normal</button>
+<button type="button" data-diff="hard" onclick="setPenaltyDiff('hard')">Difícil</button>
+</div>
+<div style="text-align:center;">
+<button class="btn btn-primary" type="button" onclick="startPenaltyGame()">⚽ Empezar tanda de penaltis</button>
+</div>
+</div>
+<div class="panel penalty-game" id="penaltyGame" style="display:none;" aria-live="polite">
+<div class="penalty-scoreboard">
+<div class="ps-team home" id="psMyTeam">—</div>
+<div class="ps-score"><span id="psMyGoals">0</span> – <span id="psRivalGoals">0</span></div>
+<div class="ps-team away" id="psRivalTeam">—</div>
+</div>
+<div class="penalty-info">Ronda <span id="psRound">1</span> / 5 · <span id="psTurn">Tu turno</span></div>
+<div class="penalty-shots" id="psShotsMy" title="Marcador de tiros"></div>
+<div class="penalty-stage">
+<canvas id="penaltyCanvas" width="780" height="520" aria-label="Penalti vista trasera"></canvas>
+<div class="penalty-hud">
+<div class="hud-power" id="hudPower">
+<div class="hud-power-fill" id="hudPowerFill"></div>
+<span>PWR</span>
+</div>
+</div>
+</div>
+<div class="power-bar-wrap" id="powerBarWrap"><div class="power-bar" id="powerBar"></div></div>
+<div class="penalty-controls">
+<p id="psHint">Clic para correr hacia el balón. Apunta a la portería. Mantén pulsado para potencia y mueve para efecto; suelta para chutar.</p>
+<button class="btn btn-outline" type="button" onclick="resetPenaltyGame()">Reiniciar tanda</button>
+</div>
+<div class="penalty-result" id="psResult" style="display:none;"></div>
+</div>
+<footer>
+<p><strong style="color:var(--gold);">FutbolX</strong> — Academia Internacional de Fútbol</p>
+<p style="margin-top:.4rem;"><a href="https://github.com/Neyzan11/futbolx">github.com/Neyzan11/futbolx</a></p>
+</footer>
+</div>
+<script>
+/* JS loaded below - placeholder start */
+document.getElementById('psHint').textContent='Cargando minijuego...';
+</script>
+</body>
+</html>
