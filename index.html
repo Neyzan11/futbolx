@@ -1813,6 +1813,17 @@ body::after {
         }
 
         /* ===== ADIVINA EL JUGADOR ===== */
+        .adivinajugador-section {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(7,6,12,0.78) 0%, rgba(7,6,12,0.82) 50%, rgba(7,6,12,0.88) 100%),
+                url('img/camp-nou-bg.jpg') center center / cover no-repeat;
+            background-attachment: fixed;
+        }
+        .adivinajugador-section .section-header h2,
+        .adivinajugador-section .section-header p {
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
         .guess-wrap {
             max-width: 560px; margin: 0 auto;
             background: var(--gray); border: 1px solid rgba(255,77,0,0.25);
@@ -3128,7 +3139,7 @@ body::after {
 
     
     <!-- ADIVINA EL JUGADOR -->
-    <section id="adivinajugador" style="background:var(--dark);">
+    <section id="adivinajugador" class="adivinajugador-section">
         <div class="container">
             <div class="section-header">
                 <span class="label">Minijuego</span>
