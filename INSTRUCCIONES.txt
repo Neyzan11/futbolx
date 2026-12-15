@@ -1,0 +1,34 @@
+========================================
+FUTBOLX - Actualización fondo Mestalla
+========================================
+
+CONTENIDO DEL ZIP:
+- index.html                  → versión completa YA MODIFICADA
+                               (fondo de Mestalla en la pantalla de bienvenida)
+- img/mestalla-welcome.jpg    → foto del estadio optimizada para web
+
+CÓMO SUBIRLO A GITHUB (pasos rápidos):
+
+1. Ve a: https://github.com/Neyzan11/futbolx
+
+2. Si el index.html actual está roto:
+   - Entra en el archivo index.html
+   - Botón "..." (arriba derecha) → Delete file → Commit changes
+
+3. Sube los archivos de este ZIP:
+   - Click en "Add file" → "Upload files"
+   - Arrastra el archivo "index.html" a la raíz
+   - Arrastra la carpeta "img" completa (o crea la carpeta img y sube la foto dentro)
+
+4. Mensaje de commit recomendado:
+   "Restaurar index.html + fondo Mestalla en welcome overlay"
+
+5. Commit changes.
+
+6. Espera 30-60 segundos y recarga tu página de GitHub Pages.
+
+¡Listo! La pantalla de bienvenida mostrará el estadio de Mestalla al atardecer.
+
+----------------------------------------
+Si no quieres borrar el index.html actual:
+Abre el index.html de este ZIP, copia TODO su contenido y pégalo encima del index.html de GitHub.
