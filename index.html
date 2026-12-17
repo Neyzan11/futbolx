@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FutbolX | Academia Internacional de Fútbol</title>
     <meta name="description" content="FutbolX: academia internacional de fútbol. Descubre nuestros programas, categorías, plantilla y metodología de formación.">
-    <meta name="theme-color" content="#07060c">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#07060c" id="metaThemeColor">
+    <meta name="color-scheme" content="dark light">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,33 @@
             --white: #ffffff;
             --text: #f4f0ff;
             --text-muted: #b4a8d4;
+            --surface: #12101c;
+            --card: #1c1830;
+            --border: rgba(255,255,255,0.08);
+            --nav-bg: rgba(10, 10, 10, 0.95);
+            --overlay-grad: rgba(8,6,18,0.92);
+            --hero-text-shadow: 0 4px 30px rgba(0,0,0,0.5);
         }
+        html[data-theme="light"] {
+            --black: #f4f6f8;
+            --dark: #e8ecf1;
+            --gray: #ffffff;
+            --gold: #e64500;
+            --gold-light: #ff6a1a;
+            --accent: #c4009a;
+            --accent-2: #0090a8;
+            --white: #0b1220;
+            --text: #121826;
+            --text-muted: #5b6472;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --border: rgba(15, 23, 42, 0.12);
+            --nav-bg: rgba(255, 255, 255, 0.92);
+            --overlay-grad: rgba(255,255,255,0.55);
+            --hero-text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+            color-scheme: light;
+        }
+        html[data-theme="dark"] { color-scheme: dark; }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -55,7 +81,75 @@
             color: var(--gold); text-decoration: none; letter-spacing: 0.5px;
         }
         .logo span { color: var(--white); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links { display: flex; gap: 1.25rem; list-style: none; align-items: center; }
+        .nav-item { position: relative; list-style: none; }
+        .nav-sub-btn {
+            background: none; border: none; color: var(--text); font: inherit;
+            font-size: 0.92rem; font-weight: 500; cursor: pointer; padding: 0.2rem 0;
+            display: inline-flex; align-items: center; gap: 0.35rem;
+        }
+        .nav-sub-btn::after {
+            content: '▾';
+            font-size: 0.72rem;
+            opacity: 0.75;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            line-height: 1;
+        }
+        .nav-sub-btn:hover { color: var(--gold); }
+        .nav-sub-btn:hover::after { opacity: 1; }
+        .nav-item.open > .nav-sub-btn::after,
+        .nav-item:hover > .nav-sub-btn::after {
+            transform: rotate(180deg);
+            opacity: 1;
+            color: var(--gold);
+        }
+        .nav-sub {
+            display: none; position: absolute; top: calc(100% + 0.7rem); left: 50%;
+            transform: translateX(-50%); min-width: 200px;
+            background: rgba(12,10,22,0.98); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; padding: 0.55rem; list-style: none;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.45); z-index: 50;
+        }
+        .nav-item.open > .nav-sub, .nav-item:hover > .nav-sub { display: block; }
+        .nav-sub a {
+            display: block; padding: 0.55rem 0.8rem; border-radius: 8px;
+            color: var(--text); text-decoration: none; font-size: 0.88rem; white-space: nowrap;
+        }
+        .nav-sub a:hover { background: rgba(255,77,0,0.12); color: var(--gold); }
+        .nav-sub a::after { display: none !important; }
+        .side-group { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+        .side-group-btn {
+            width: 58px; border: none; background: transparent; color: #8a7fb0;
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+            cursor: pointer; padding: 0.35rem 0 0.15rem; opacity: 0.9;
+            display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+        }
+        .side-group-btn::after {
+            content: '▾';
+            font-size: 0.55rem;
+            opacity: 0.7;
+            transition: transform 0.2s ease;
+        }
+        .side-group-btn:hover { color: var(--gold); }
+        .side-group-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+        .side-group-links {
+            display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%;
+        }
+        .side-group-links[hidden] { display: none !important; }
+        .side-nav .side-link { font-size: 0.68rem; }
+        @media (max-width: 900px) {
+            .nav-item.has-sub { width: 100%; }
+            .nav-sub-btn { width: 100%; text-align: left; padding: 0.45rem 0; color: var(--gold); }
+            .nav-sub {
+                position: static; transform: none; display: none;
+                background: transparent; border: none; box-shadow: none;
+                padding: 0 0 0.4rem 0.8rem; min-width: 0;
+            }
+            .nav-item.open > .nav-sub { display: block; }
+            .nav-sub a { padding: 0.4rem 0; }
+            .side-group-btn { width: auto; font-size: 0.7rem; }
+        }
+
         .nav-links a {
             color: var(--text); text-decoration: none; font-size: 0.92rem; font-weight: 500;
             transition: color 0.3s ease; position: relative;
@@ -77,28 +171,208 @@
             background: none; border: none; padding: 5px;
         }
         .menu-toggle span { width: 24px; height: 2px; background: var(--gold); }
+        
+        .lang-toggle {
+            height: 40px; min-width: 44px; padding: 0 0.65rem;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 700; font-size: 0.78rem; letter-spacing: 0.4px;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .lang-toggle:hover {
+            border-color: var(--gold);
+            background: rgba(255,77,0,0.12);
+        }
+        html[data-theme="light"] .lang-toggle {
+            border-color: rgba(15,23,42,0.15);
+            background: rgba(15,23,42,0.04);
+        }
+        @media (max-width: 900px) {
+            .lang-toggle { height: 38px; order: 2; font-size: 0.72rem; }
+        }
+
+        .theme-toggle {
+            width: 40px; height: 40px; border-radius: 999px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .theme-toggle:hover {
+            border-color: var(--gold);
+            background: rgba(255,77,0,0.12);
+            transform: translateY(-1px);
+        }
+        html[data-theme="light"] .theme-toggle {
+            border-color: rgba(15,23,42,0.15);
+            background: rgba(15,23,42,0.04);
+        }
+        html[data-theme="light"] .navbar.scrolled {
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+        }
+        html[data-theme="light"] .nav-links a { color: var(--text); }
+        html[data-theme="light"] .nav-sub {
+            background: #fff;
+            border-color: var(--border);
+            box-shadow: 0 12px 32px rgba(15,23,42,0.12);
+        }
+        html[data-theme="light"] .nav-sub a { color: var(--text); }
+        html[data-theme="light"] .nav-sub a:hover { background: rgba(230,69,0,0.08); }
+        html[data-theme="light"] .side-nav {
+            background: rgba(255,255,255,0.95);
+            border-right: 1px solid var(--border);
+        }
+        html[data-theme="light"] .side-link { color: #334155; }
+        html[data-theme="light"] .side-group-btn { color: #64748b; }
+        html[data-theme="light"] .hero h1 { color: #fff; text-shadow: var(--hero-text-shadow); }
+        html[data-theme="light"] .hero p { color: rgba(255,255,255,0.9); }
+        html[data-theme="light"] .hero-badge { color: #fff; border-color: rgba(255,255,255,0.35); background: rgba(0,0,0,0.25); }
+        html[data-theme="light"] .stat h3 { color: var(--gold); }
+        html[data-theme="light"] .stat p { color: rgba(255,255,255,0.85); }
+        html[data-theme="light"] .section-header h2 { color: var(--text); }
+        html[data-theme="light"] .service-card,
+        html[data-theme="light"] .achievement-card,
+        html[data-theme="light"] .kit-card,
+        html[data-theme="light"] .category-card,
+        html[data-theme="light"] .mvp-card,
+        html[data-theme="light"] .top4-card,
+        html[data-theme="light"] .player-card {
+            background: var(--card);
+            border-color: var(--border);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+        }
+        html[data-theme="light"] .standings-table th {
+            background: #eef2f7; color: var(--text);
+        }
+        html[data-theme="light"] .standings-table td {
+            border-color: var(--border); color: var(--text);
+        }
+        html[data-theme="light"] body::before {
+            background:
+                linear-gradient(180deg, rgba(244,246,248,.92), rgba(244,246,248,.96)),
+                url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2400&q=85") center center / cover no-repeat !important;
+        }
+        html[data-theme="light"] .hero-bg-overlay {
+            background:
+                linear-gradient(90deg, rgba(8,6,18,.78) 0%, rgba(8,6,18,.45) 48%, rgba(8,6,18,.25) 100%),
+                linear-gradient(180deg, rgba(8,6,18,.2) 0%, rgba(8,6,18,.65) 100%) !important;
+        }
+
+        /* ===== MOBILE IMPROVEMENTS ===== */
+        @media (max-width: 900px) {
+            .side-nav { display: none !important; }
+            .navbar { left: 0 !important; width: 100% !important; }
+            body { padding-left: 0 !important; }
+            .menu-toggle { display: flex; }
+            .nav-container { padding: 0 1rem; gap: 0.5rem; }
+            .theme-toggle { width: 38px; height: 38px; order: 2; }
+            .menu-toggle { order: 3; }
+            .logo { order: 1; margin-right: auto; }
+            .hero { min-height: 100svh; padding-top: 5.5rem; }
+            .hero-content { padding: 0 1.1rem; }
+            .hero-stats { grid-template-columns: repeat(3, 1fr) !important; gap: 0.6rem; }
+            .section-header h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+            .about-grid, .services-grid, .kits-grid { grid-template-columns: 1fr !important; }
+            .top4-crests { grid-template-columns: repeat(2, 1fr) !important; }
+            .img-row, .kits-stadiums { grid-template-columns: 1fr !important; }
+            .standings-table { font-size: 0.78rem; }
+            .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .chat-container { flex-direction: column; height: auto; min-height: 70vh; }
+            .chat-players { max-height: 180px; width: 100%; }
+            .hero-carousel-controls { bottom: 1rem; }
+            .btn { width: 100%; justify-content: center; }
+            .hero-buttons { flex-direction: column; width: 100%; max-width: 320px; }
+            .nav-links.active {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: var(--nav-bg);
+                backdrop-filter: blur(16px);
+                padding: 1rem 1.2rem 1.4rem;
+                border-bottom: 1px solid var(--border);
+                max-height: calc(100svh - 64px);
+                overflow-y: auto;
+                gap: 0.15rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .top4-card img { width: 64px; height: 64px; }
+            .top4-card h4 { font-size: 0.82rem; }
+            .stat h3 { font-size: 1.35rem; }
+            .hero h1 { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+        }
+
 
         /* HERO */
         .hero {
             min-height: 100vh; display: flex; align-items: center;
             position: relative; overflow: hidden; background-color: #0a0a0a;
         }
-        .hero-bg {
+        .hero-carousel {
             position: absolute; inset: 0; z-index: 0;
-            background: 
-                linear-gradient(180deg, rgba(5,5,5,0.65) 0%, rgba(5,5,5,0.75) 40%, rgba(5,5,5,0.88) 100%),
-                url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90') center center / cover no-repeat;
+            overflow: hidden;
         }
-        .hero-bg::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(ellipse at 50% 30%, rgba(255,77,0,0.08) 0%, transparent 55%);
-            pointer-events: none;
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center 55%;
+            background-repeat: no-repeat;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            transition: opacity 1.2s ease, transform 5s ease, visibility 1.2s;
+            will-change: opacity, transform;
+            z-index: 0;
         }
-        .hero-bg::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.35) 100%);
-            pointer-events: none;
+        .hero-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 1;
         }
+        .hero-bg-overlay {
+            position: absolute; inset: 0; z-index: 2; pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(8,6,18,.92) 0%, rgba(8,6,18,.68) 48%, rgba(8,6,18,.28) 100%),
+                linear-gradient(180deg, rgba(8,6,18,.18) 0%, rgba(8,6,18,.82) 100%),
+                radial-gradient(ellipse at 50% 30%, rgba(255,77,0,0.08) 0%, transparent 55%);
+        }
+        .hero-carousel-controls {
+            position: absolute;
+            bottom: 1.6rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 0.55rem;
+            align-items: center;
+        }
+        .hero-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.55);
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .hero-dot.is-active {
+            background: var(--gold);
+            border-color: var(--gold);
+            width: 26px;
+            border-radius: 999px;
+        }
+        .hero-dot:hover { border-color: var(--gold-light); }
         .hero-ball {
             position: absolute; right: 8%; bottom: 12%; font-size: 13rem;
             opacity: 0.13; filter: drop-shadow(0 0 40px rgba(255,77,0,0.25));
@@ -111,7 +385,7 @@
         }
         .hero-content {
             max-width: 1200px; margin: 0 auto; padding: 0 2rem;
-            position: relative; z-index: 2;
+            position: relative; z-index: 4;
         }
         .hero-badge {
             display: inline-block; background: rgba(212, 175, 55, 0.15);
@@ -523,6 +797,66 @@
 
         /* CLASIFICACIÓN */
         .standings { background: var(--black); }
+        .top4-crests {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 0 0 2rem;
+        }
+        .top4-card {
+            background: var(--gray);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 1.1rem 0.8rem 1.2rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .top4-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,77,0,0.35);
+        }
+        .top4-pos {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.7rem;
+            background: var(--gold);
+            color: #111;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+        }
+        .top4-card img {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin: 0.4rem auto 0.75rem;
+            display: block;
+            background: #fff;
+            padding: 6px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+        .top4-card h4 {
+            color: #fff;
+            font-size: 0.95rem;
+            margin: 0 0 0.2rem;
+        }
+        .top4-card p {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        @media (max-width: 800px) {
+            .top4-crests { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .top4-crests { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .top4-card img { width: 72px; height: 72px; }
+        }
         .standings-tabs {
             display: flex; gap: 0.8rem; justify-content: center; margin-bottom: 2.5rem;
         }
@@ -596,6 +930,33 @@
             border: 1px solid rgba(255,255,255,0.08); transition: transform 0.3s;
         }
         .img-row img:hover { transform: scale(1.03); }
+        .kits-stadiums { align-items: stretch; }
+        .kit-stadium {
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: #111;
+        }
+        .kit-stadium img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .kit-stadium:hover img { transform: scale(1.04); }
+        .kit-stadium figcaption {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            padding: 0.65rem 0.85rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.82));
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
         .mvp-header.has-img {
             background-size: cover; background-position: center;
         }
@@ -962,12 +1323,14 @@
             min-height: min(900px, 100svh);
             padding: 8.5rem 0 5rem;
         }
-        .hero-bg {
+        .hero-slide {
+            background-position: center 55%;
+        }
+        .hero-bg-overlay {
             background:
-                linear-gradient(90deg, rgba(8,6,18,.94) 0%, rgba(8,6,18,.72) 48%, rgba(8,6,18,.30) 100%),
-                linear-gradient(180deg, rgba(8,6,18,.15), rgba(8,6,18,.85)),
-                url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1920&q=85') center 55% / cover no-repeat;
-            transform: scale(1.015);
+                linear-gradient(90deg, rgba(8,6,18,.92) 0%, rgba(8,6,18,.68) 48%, rgba(8,6,18,.28) 100%),
+                linear-gradient(180deg, rgba(8,6,18,.18) 0%, rgba(8,6,18,.82) 100%),
+                radial-gradient(ellipse at 50% 30%, rgba(255,77,0,0.08) 0%, transparent 55%);
         }
         .hero-content { width: 100%; max-width: 1320px; }
         .hero-badge {
@@ -1136,12 +1499,12 @@
         @media (max-width: 600px) {
             .nav-container, .container, .hero-content { padding-left: 1.2rem; padding-right: 1.2rem; }
             .hero { padding-top: 7rem; min-height: 790px; min-height: 92svh; }
-            .hero-bg {
+            .hero-bg-overlay {
                 background:
-                    linear-gradient(90deg, rgba(5,8,6,.82), rgba(5,8,6,.55)),
-                    linear-gradient(180deg, rgba(5,8,6,.08), rgba(5,8,6,.86)),
-                    url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80') 58% center / cover;
+                    linear-gradient(90deg, rgba(8,6,18,.88) 0%, rgba(8,6,18,.62) 50%, rgba(8,6,18,.35) 100%),
+                    linear-gradient(180deg, rgba(8,6,18,.15) 0%, rgba(8,6,18,.88) 100%);
             }
+            .hero-carousel-controls { bottom: 1.2rem; }
             .hero h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
             .hero p { font-size: 1rem; }
             .hero-buttons { align-items: stretch; }
@@ -1813,17 +2176,6 @@ body::after {
         }
 
         /* ===== ADIVINA EL JUGADOR ===== */
-        .adivinajugador-section {
-            position: relative;
-            background:
-                linear-gradient(180deg, rgba(7,6,12,0.78) 0%, rgba(7,6,12,0.82) 50%, rgba(7,6,12,0.88) 100%),
-                url('img/camp-nou-bg.jpg') center center / cover no-repeat;
-            background-attachment: fixed;
-        }
-        .adivinajugador-section .section-header h2,
-        .adivinajugador-section .section-header p {
-            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
-        }
         .guess-wrap {
             max-width: 560px; margin: 0 auto;
             background: var(--gray); border: 1px solid rgba(255,77,0,0.25);
@@ -2296,8 +2648,21 @@ body::after {
             height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
         }
         .flag-quiz-flag {
-            font-size: 4.5rem; text-align: center; margin: 0.5rem 0 1rem;
-            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+            text-align: center; margin: 0.75rem auto 1.15rem;
+            width: min(280px, 78vw);
+            aspect-ratio: 3 / 2;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+            background: #111;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .flag-quiz-flag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         .flag-options {
             display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
@@ -2345,7 +2710,173 @@ body::after {
         }
         .shield-card.matched { opacity: 0.75; }
 
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            right: 1.2rem;
+            bottom: 1.2rem;
+            z-index: 1200;
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            border: none;
+            background: var(--gold);
+            color: #111;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(255,77,0,0.35);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        }
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+        /* Sede map */
+        .sede-map-wrap {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.5rem;
+            margin: 0 0 2rem;
+            align-items: stretch;
+        }
+        .sede-map {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            min-height: 320px;
+            background: var(--gray);
+        }
+        .sede-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            border: 0;
+            display: block;
+            filter: none;
+        }
+        .sede-info {
+            background: var(--gray);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 1.5rem 1.4rem;
+        }
+        .sede-info h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin: 0 0 0.75rem;
+        }
+        .sede-info p {
+            color: var(--text-muted);
+            margin: 0 0 0.85rem;
+            font-size: 0.95rem;
+        }
+        .sede-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.2rem;
+        }
+        .sede-info li {
+            color: var(--text);
+            padding: 0.45rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.92rem;
+        }
+        .sede-info a.map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .sede-info a.map-link:hover { color: var(--gold-light); }
+        html[data-theme="light"] .sede-info,
+        html[data-theme="light"] .sede-map {
+            background: #fff;
+            border-color: rgba(15,23,42,0.1);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+        }
+        html[data-theme="light"] .sede-info h3 { color: var(--text); }
+        html[data-theme="light"] .sede-info li {
+            color: var(--text);
+            border-bottom-color: rgba(15,23,42,0.08);
+        }
+        @media (max-width: 800px) {
+            .sede-map-wrap { grid-template-columns: 1fr; }
+            .back-to-top { right: 1rem; bottom: 1rem; width: 44px; height: 44px; }
+        }
+
+        /* Ranking minijuegos */
+        .lb-wrap {
+            background: var(--gray);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 1.25rem 1.2rem 1.4rem;
+            margin: 0 0 2rem;
+        }
+        .lb-head {
+            display: flex; flex-wrap: wrap; gap: 0.75rem 1rem;
+            align-items: flex-end; justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .lb-head h3 { color: var(--white); margin: 0; font-size: 1.15rem; }
+        .lb-head p { color: var(--text-muted); margin: 0.25rem 0 0; font-size: 0.88rem; }
+        .lb-form { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+        .lb-form input {
+            background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12);
+            color: var(--text); border-radius: 999px; padding: 0.55rem 0.9rem;
+            min-width: 140px; font: inherit;
+        }
+        .lb-form button {
+            background: var(--gold); color: #111; border: none; border-radius: 999px;
+            padding: 0.55rem 1rem; font-weight: 700; cursor: pointer; font: inherit;
+        }
+        .lb-form button:hover { background: var(--gold-light); }
+        .lb-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+        .lb-tab {
+            border: 1px solid rgba(255,255,255,0.12); background: transparent;
+            color: var(--text-muted); border-radius: 999px; padding: 0.35rem 0.75rem;
+            cursor: pointer; font-size: 0.82rem;
+        }
+        .lb-tab.active { background: rgba(255,77,0,0.15); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+        .lb-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .lb-table th, .lb-table td {
+            text-align: left; padding: 0.55rem 0.45rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .lb-table th { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+        .lb-table td { color: var(--text); }
+        .lb-table .pos { width: 2.2rem; color: var(--gold); font-weight: 800; }
+        .lb-table .pts { color: var(--gold); font-weight: 700; text-align: right; }
+        .lb-table tr.me td { background: rgba(255,77,0,0.08); }
+        .lb-empty { color: var(--text-muted); text-align: center; padding: 1rem; font-size: 0.92rem; }
+        html[data-theme="light"] .lb-wrap {
+            background: #fff; border-color: rgba(15,23,42,0.1);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+        }
+        html[data-theme="light"] .lb-form input {
+            background: #f4f6f8; border-color: rgba(15,23,42,0.12); color: var(--text);
+        }
+        @media (max-width: 600px) {
+            .lb-table { font-size: 0.82rem; }
+            .lb-form { width: 100%; }
+            .lb-form input { flex: 1; min-width: 0; }
+        }
 </style>
+    <script>
+      (function(){try{var t=localStorage.getItem('fx_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    </script>
+    <script>
+      (function(){try{var l=localStorage.getItem('fx_lang');if(l==='en')document.documentElement.setAttribute('lang','en');}catch(e){}})();
+    </script>
 </head>
 <body>
 
@@ -2361,29 +2892,54 @@ body::after {
     </div>
 
 
-    <!-- SIDE NAV -->
+    <!-- SIDE NAV (agrupada) -->
     <nav class="side-nav" id="sideNav" aria-label="Apartados">
         <a href="#inicio" class="side-logo" title="FutbolX">FX</a>
         <a href="#inicio" class="side-link c1" data-section="inicio"><span class="ico">🏠</span>Inicio</a>
-        <a href="#nosotros" class="side-link c2" data-section="nosotros"><span class="ico">ℹ️</span>Nosotros</a>
-        <a href="#servicios" class="side-link c3" data-section="servicios"><span class="ico">⚽</span>Servicios</a>
-        <a href="#logros" class="side-link c1" data-section="logros"><span class="ico">🏆</span>Logros</a>
-        <a href="#equipaciones" class="side-link c6" data-section="equipaciones"><span class="ico">👕</span>Kits</a>
-        <a href="#estadios" class="side-link c3" data-section="estadios"><span class="ico">🏟️</span>Estadios</a>
-        <a href="#mvp" class="side-link c4" data-section="mvp"><span class="ico">⭐</span>MVP</a>
-        <a href="#xi" class="side-link c2" data-section="xi"><span class="ico">🧍</span>XI</a>
-        <a href="#clasificacion" class="side-link c2" data-section="clasificacion"><span class="ico">📊</span>Liga</a>
-        <a href="#partidos" class="side-link c3" data-section="partidos"><span class="ico">📅</span>Partidos</a>
-        <a href="#playoffs" class="side-link c5" data-section="playoffs"><span class="ico">🎯</span>Playoffs</a>
-        <a href="#quiz" class="side-link c7" data-section="quiz"><span class="ico">❓</span>Quiz</a>
-        <a href="#adivinajugador" class="side-link c4" data-section="adivinajugador"><span class="ico">🔎</span>Adivina</a>
-        <a href="#minijuegos" class="side-link c8" data-section="minijuegos"><span class="ico">🎮</span>Minijuegos</a>
-        <a href="#minijuego" class="side-link c5" data-section="minijuego"><span class="ico">⚽</span>Penaltis</a>
-        <a href="#leyendas" class="side-link c1" data-section="leyendas"><span class="ico">👑</span>Leyendas</a>
-        <a href="#perfil" class="side-link c4" data-section="perfil"><span class="ico">👤</span>Perfil</a>
-        <a href="#plantilla" class="side-link c6" data-section="plantilla"><span class="ico">📋</span>Plantilla</a>
-        <a href="#chat" class="side-link c7" data-section="chat"><span class="ico">💬</span>Chat</a>
-        <a href="#noticias" class="side-link c8" data-section="noticias"><span class="ico">📰</span>News</a>
+
+        <div class="side-group">
+            <button type="button" class="side-group-btn" aria-expanded="true">Academia</button>
+            <div class="side-group-links">
+                <a href="#nosotros" class="side-link c2" data-section="nosotros"><span class="ico">ℹ️</span>Nosotros</a>
+                <a href="#servicios" class="side-link c3" data-section="servicios"><span class="ico">⚽</span>Servicios</a>
+                <a href="#categorias" class="side-link c6" data-section="categorias"><span class="ico">👥</span>Categorías</a>
+                <a href="#logros" class="side-link c1" data-section="logros"><span class="ico">🏆</span>Logros</a>
+                <a href="#equipaciones" class="side-link c6" data-section="equipaciones"><span class="ico">👕</span>Kits</a>
+            </div>
+        </div>
+
+        <div class="side-group">
+            <button type="button" class="side-group-btn" aria-expanded="true">Competición</button>
+            <div class="side-group-links">
+                <a href="#clasificacion" class="side-link c2" data-section="clasificacion"><span class="ico">📊</span>Clasificación</a>
+                <a href="#partidos" class="side-link c3" data-section="partidos"><span class="ico">📅</span>Partidos</a>
+                <a href="#estadios" class="side-link c3" data-section="estadios"><span class="ico">🏟️</span>Estadios</a>
+                <a href="#mvp" class="side-link c4" data-section="mvp"><span class="ico">⭐</span>MVP</a>
+                <a href="#xi" class="side-link c2" data-section="xi"><span class="ico">🧍</span>XI ideal</a>
+                <a href="#playoffs" class="side-link c5" data-section="playoffs"><span class="ico">🎯</span>Playoffs</a>
+            </div>
+        </div>
+
+        <div class="side-group">
+            <button type="button" class="side-group-btn" aria-expanded="false">Juegos</button>
+            <div class="side-group-links" hidden>
+                <a href="#quiz" class="side-link c7" data-section="quiz"><span class="ico">❓</span>Quiz</a>
+                <a href="#adivinajugador" class="side-link c4" data-section="adivinajugador"><span class="ico">🔎</span>Adivina</a>
+                <a href="#minijuegos" class="side-link c8" data-section="minijuegos"><span class="ico">🎮</span>Minijuegos</a>
+                <a href="#minijuego" class="side-link c5" data-section="minijuego"><span class="ico">⚽</span>Penaltis</a>
+            </div>
+        </div>
+
+        <div class="side-group">
+            <button type="button" class="side-group-btn" aria-expanded="false">Comunidad</button>
+            <div class="side-group-links" hidden>
+                <a href="#chat" class="side-link c7" data-section="chat"><span class="ico">💬</span>Chat</a>
+                <a href="#leyendas" class="side-link c1" data-section="leyendas"><span class="ico">👑</span>Leyendas</a>
+                <a href="#perfil" class="side-link c4" data-section="perfil"><span class="ico">👤</span>Perfil</a>
+                <a href="#noticias" class="side-link c8" data-section="noticias"><span class="ico">📰</span>Noticias</a>
+            </div>
+        </div>
+
         <div class="side-spacer"></div>
         <a href="#contacto" class="side-link c1" data-section="contacto"><span class="ico">✉️</span>Contacto</a>
     </nav>
@@ -2396,23 +2952,49 @@ body::after {
             <a href="#inicio" class="logo">Futbol<span>X</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#logros">Logros</a></li>
-                <li><a href="#equipaciones">Equipaciones</a></li>
-                <li><a href="#estadios">Estadios</a></li>
-                <li><a href="#categorias">Categorías</a></li>
-                <li><a href="#mvp">MVP</a></li>
-                <li><a href="#clasificacion">Clasificación</a></li>
-                <li><a href="#partidos">Partidos</a></li>
-                <li><a href="#playoffs">Playoffs</a></li>
-                <li><a href="#quiz">Quiz</a>
-                <a href="#adivinajugador">Adivina</a></li>
-                <li><a href="#leyendas">Leyendas</a></li>
-                <li><a href="#perfil">Perfil</a></li>
-                <li><a href="#chat">Chat</a></li>
+                <li class="nav-item has-sub">
+                    <button type="button" class="nav-sub-btn" aria-expanded="false">Academia</button>
+                    <ul class="nav-sub">
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#logros">Logros</a></li>
+                        <li><a href="#equipaciones">Equipaciones</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-sub">
+                    <button type="button" class="nav-sub-btn" aria-expanded="false">Competición</button>
+                    <ul class="nav-sub">
+                        <li><a href="#clasificacion">Clasificación</a></li>
+                        <li><a href="#partidos">Partidos</a></li>
+                        <li><a href="#estadios">Estadios</a></li>
+                        <li><a href="#mvp">MVP</a></li>
+                        <li><a href="#xi">XI ideal</a></li>
+                        <li><a href="#playoffs">Playoffs</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-sub">
+                    <button type="button" class="nav-sub-btn" aria-expanded="false">Juegos</button>
+                    <ul class="nav-sub">
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#adivinajugador">Adivina el jugador</a></li>
+                        <li><a href="#minijuegos">Minijuegos</a></li>
+                        <li><a href="#minijuego">Penaltis</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-sub">
+                    <button type="button" class="nav-sub-btn" aria-expanded="false">Comunidad</button>
+                    <ul class="nav-sub">
+                        <li><a href="#chat">Chat</a></li>
+                        <li><a href="#leyendas">Leyendas</a></li>
+                        <li><a href="#perfil">Perfil</a></li>
+                        <li><a href="#noticias">Noticias</a></li>
+                    </ul>
+                </li>
                 <li><a href="#contacto" class="nav-cta">Contacto</a></li>
             </ul>
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="Change language" title="Español / English">EN</button>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar modo claro u oscuro" title="Modo claro / oscuro">🌙</button>
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -2421,8 +3003,19 @@ body::after {
 
     <!-- HERO -->
     <section class="hero" id="inicio">
-        <div class="hero-bg"></div>
-        <!-- ball removed for realistic stadium background -->
+        <div class="hero-carousel" aria-hidden="true">
+            <div class="hero-slide is-active" style="background-image:url('images/metropolitano.jpg')"></div>
+            <div class="hero-slide" style="background-image:url('images/camp-nou.jpg')"></div>
+            <div class="hero-slide" style="background-image:url('images/mestalla-welcome.jpg')"></div>
+            <div class="hero-slide" style="background-image:url('images/bernabeu.jpg')"></div>
+            <div class="hero-bg-overlay"></div>
+        </div>
+        <div class="hero-carousel-controls" aria-label="Selector de imagen de fondo">
+            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Estadio Metropolitano"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Camp Nou"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Mestalla"></button>
+            <button type="button" class="hero-dot" data-slide="3" aria-label="Santiago Bernabéu"></button>
+        </div>
         <div class="hero-content">
             <div class="hero-badge">Academia Internacional de Fútbol</div>
             <h1>Tu juego, a otro <span class="gold">nivel</span></h1>
@@ -2479,7 +3072,7 @@ body::after {
             
             <div class="img-row">
                 <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Campo de fútbol">
-                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Estadio iluminado">
+                <img src="images/estadio-iluminado.jpg" alt="Estadio iluminado">
                 <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=600&q=80" alt="Partido de fútbol">
             </div>
 
@@ -2629,7 +3222,7 @@ body::after {
 
             
             <div class="img-row">
-                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba6851?auto=format&fit=crop&w=600&q=80" alt="Trofeo">
+                <img src="images/trofeo-champions.png" alt="Trofeo">
                 <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Estadio lleno">
                 <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=600&q=80" alt="Afición">
             </div>
@@ -2708,10 +3301,19 @@ body::after {
                 </div>
             </div>
             
-            <div class="img-row">
-                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Estadio de fútbol">
-                <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=600&q=80" alt="Balón de fútbol">
-                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Afición en el estadio">
+            <div class="img-row kits-stadiums">
+                <figure class="kit-stadium">
+                    <img src="images/bernabeu.jpg" alt="Santiago Bernabéu - Real Madrid">
+                    <figcaption>Santiago Bernabéu · Real Madrid</figcaption>
+                </figure>
+                <figure class="kit-stadium">
+                    <img src="images/camp-nou.jpg" alt="Camp Nou - FC Barcelona">
+                    <figcaption>Camp Nou · FC Barcelona</figcaption>
+                </figure>
+                <figure class="kit-stadium">
+                    <img src="images/mestalla-welcome.jpg" alt="Mestalla - Valencia CF">
+                    <figcaption>Mestalla · Valencia CF</figcaption>
+                </figure>
             </div>
             <div class="kits-grid">
                 <div class="kit-card">
@@ -2908,11 +3510,33 @@ body::after {
                 </div>
             </div>
             
-            <div class="img-row">
-                <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Estadio de noche">
-                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" alt="Gradas llenas">
-                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" alt="Campo verde">
+            <div class="top4-crests" aria-label="Top 4 de la clasificación">
+                <article class="top4-card">
+                    <span class="top4-pos">1º</span>
+                    <img src="images/escudo-barcelona.png" alt="Escudo FC Barcelona">
+                    <h4>FC Barcelona</h4>
+                    <p>48 pts</p>
+                </article>
+                <article class="top4-card">
+                    <span class="top4-pos">2º</span>
+                    <img src="images/escudo-madrid.png" alt="Escudo Real Madrid">
+                    <h4>Real Madrid</h4>
+                    <p>40 pts</p>
+                </article>
+                <article class="top4-card">
+                    <span class="top4-pos">3º</span>
+                    <img src="images/escudo-atletico.png" alt="Escudo Atlético de Madrid">
+                    <h4>Atlético</h4>
+                    <p>35 pts</p>
+                </article>
+                <article class="top4-card">
+                    <span class="top4-pos">4º</span>
+                    <img src="images/escudo-betis.png" alt="Escudo Real Betis">
+                    <h4>Real Betis</h4>
+                    <p>31 pts</p>
+                </article>
             </div>
+<p id="standingsUpdated" style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin:0 0 1rem;">Clasificación actualizada · Jornada 17</p>
 <div class="standings-tabs">
                 <button class="tab-btn active" onclick="showTable('primera')">Primera División</button>
                 <button class="tab-btn" onclick="showTable('segunda')">Segunda División</button>
@@ -2957,43 +3581,7 @@ body::after {
     </section>
 
     <!-- PLANTILLA -->
-    <section class="squad" id="plantilla">
-        <div class="container">
-            <div class="section-header">
-                <span class="label">Jugadores</span>
-                <h2>Plantilla FutbolX</h2>
-                <p>Haz clic en cualquier jugador para ver su ficha completa.</p>
-            </div>
-                <div class="section-action-wrap">
-                    <button class="section-action" type="button" aria-expanded="false" aria-controls="detalle-plantilla">
-                        <span>＋</span> Explorar plantilla
-                    </button>
-                </div>
-
-            <div class="click-detail" id="detalle-plantilla" hidden>
-                <div class="click-detail-inner">
-                    <span class="section-kicker">Información del apartado</span>
-                    <h3>Conoce a los jugadores</h3>
-                    <p>Pulsa sobre una tarjeta de jugador para abrir su ficha con posición, categoría y estadísticas de ejemplo.</p>
-                    <div class="detail-grid"><div class="detail-tile"><strong>Portería</strong><span>Organizar desde atrás y proteger la portería.</span></div><div class="detail-tile"><strong>Defensa</strong><span>Anticipar, marcar y construir la salida.</span></div><div class="detail-tile"><strong>Ataque</strong><span>Crear espacios, asistir y finalizar.</span></div></div>
-                </div>
-            </div>
-
-            <div class="detail-panel" style="margin-bottom:1.5rem;">
-                <span class="section-kicker">Organización del equipo</span>
-                <h3>Una plantilla, muchas funciones</h3>
-                <div class="detail-grid">
-                    <div class="detail-tile"><strong>Porteros</strong><span>Colocación, reflejos, juego aéreo y salida de balón.</span></div>
-                    <div class="detail-tile"><strong>Defensas y medios</strong><span>Anticipación, coberturas, circulación y equilibrio.</span></div>
-                    <div class="detail-tile"><strong>Delanteros</strong><span>Desmarques, asociación, presión y finalización.</span></div>
-                </div>
-            </div>
-            
-            <div class="squad-grid" id="squadGrid">
-                <!-- filled by JS -->
-            </div>
-        </div>
-    </section>
+    <!-- PLANTILLA eliminada por petición del usuario -->
 
     <!-- CHAT CON JUGADOR -->
     <section class="chat-section" id="chat">
@@ -3139,7 +3727,7 @@ body::after {
 
     
     <!-- ADIVINA EL JUGADOR -->
-    <section id="adivinajugador" class="adivinajugador-section">
+    <section id="adivinajugador" style="background:var(--dark);">
         <div class="container">
             <div class="section-header">
                 <span class="label">Minijuego</span>
@@ -3274,6 +3862,33 @@ body::after {
                 <span class="label">Arcade</span>
                 <h2>Minijuegos</h2>
                 <p>Elige un juego y ponte a prueba. Hay de fútbol y de todo un poco.</p>
+            </div>
+
+            <div class="lb-wrap" id="leaderboard">
+                <div class="lb-head">
+                    <div>
+                        <h3>🏆 Ranking de jugadores</h3>
+                        <p>Tus mejores marcas se guardan en este dispositivo. Elige un apodo y compite.</p>
+                    </div>
+                    <form class="lb-form" id="lbForm">
+                        <input type="text" id="lbName" maxlength="16" placeholder="Tu apodo" autocomplete="nickname" required>
+                        <button type="submit">Guardar apodo</button>
+                    </form>
+                </div>
+                <div class="lb-tabs" id="lbTabs" role="tablist">
+                    <button type="button" class="lb-tab active" data-lb="total">General</button>
+                    <button type="button" class="lb-tab" data-lb="snake">Snake</button>
+                    <button type="button" class="lb-tab" data-lb="moles">Topos</button>
+                    <button type="button" class="lb-tab" data-lb="react">Reacción</button>
+                    <button type="button" class="lb-tab" data-lb="pen">Penaltis</button>
+                    <button type="button" class="lb-tab" data-lb="quiz">Quiz</button>
+                    <button type="button" class="lb-tab" data-lb="guess">Adivina</button>
+                    <button type="button" class="lb-tab" data-lb="daily">Racha diaria</button>
+                    <button type="button" class="lb-tab" data-lb="flag">Banderas</button>
+                </div>
+                <div id="lbBody">
+                    <p class="lb-empty">Cargando ranking…</p>
+                </div>
             </div>
 
             <div class="mg-grid" id="mgGrid">
@@ -3457,11 +4072,14 @@ body::after {
                     <h3>🚩 Quiz de banderas</h3>
                     <button type="button" class="mg-back" data-close>← Volver</button>
                 </div>
-                <div class="mg-hud">Aciertos: <strong id="flagScore">0</strong> · Ronda: <strong id="flagRound">1</strong></div>
-                <div class="flag-quiz-flag" id="flagEmoji">🇪🇸</div>
+                <div class="mg-hud">Aciertos: <strong id="flagScore">0</strong>/8 · Bandera: <strong id="flagRound">1</strong>/8 · Partida: <strong id="flagGame">1</strong></div>
+                <div class="flag-quiz-flag" id="flagEmoji"><img id="flagImg" src="https://flagcdn.com/w320/es.png" alt="Bandera" width="320" height="213" loading="eager"></div>
                 <div class="guess-feedback" id="flagFeedback"></div>
                 <div class="flag-options" id="flagOptions"></div>
-                <div class="mg-actions"><button type="button" id="flagNextBtn" style="display:none">Siguiente</button></div>
+                <div class="mg-actions">
+                    <button type="button" id="flagNextBtn" style="display:none">Siguiente bandera</button>
+                    <button type="button" id="flagNewGameBtn" style="display:none">Nueva partida (otras banderas)</button>
+                </div>
             </div>
 
             <!-- PIXEL PENALTY -->
@@ -3738,7 +4356,29 @@ body::after {
             </div>
             
             
-            <div class="img-row">
+            
+            <div class="sede-map-wrap" id="sede">
+                <div class="sede-map">
+                    <iframe
+                        title="Mapa de la sede FutbolX"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6205%2C40.4305%2C-3.5955%2C40.4455&amp;layer=mapnik&amp;marker=40.4380%2C-3.6080">
+                    </iframe>
+                </div>
+                <div class="sede-info">
+                    <h3>📍 Nuestra sede</h3>
+                    <p>Academia FutbolX · instalaciones de entrenamiento y partidos.</p>
+                    <ul>
+                        <li><strong>Dirección:</strong> Av. de Luis Aragonés, 4, 28022 Madrid</li>
+                        <li><strong>Horario oficina:</strong> Lun–Vie 10:00–19:00</li>
+                        <li><strong>Entrenamientos:</strong> Lun–Sáb (por categorías)</li>
+                        <li><strong>Metro / Bus:</strong> Zona Estadio Metropolitano</li>
+                    </ul>
+                    <a class="map-link" href="https://www.openstreetmap.org/?mlat=40.4380&amp;mlon=-3.6080#map=16/40.4380/-3.6080" target="_blank" rel="noopener">Abrir en el mapa →</a>
+                </div>
+            </div>
+<div class="img-row">
                 <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=600&q=80" alt="Afición">
                 <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80" alt="Acción de juego">
                 <img src="https://images.unsplash.com/photo-1560272564-de3932e39068?auto=format&fit=crop&w=600&q=80" alt="Estadio">
@@ -3813,7 +4453,7 @@ body::after {
                     <li><a href="#categorias">Categorías</a></li>
                     <li><a href="#mvp">MVP</a></li>
                     <li><a href="#clasificacion">Clasificación</a></li>
-                    <li><a href="#plantilla">Plantilla</a></li>
+                    
                     <li><a href="#partidos">Partidos</a></li>
                     <li><a href="#quiz">Quiz</a></li>
                     <li><a href="#leyendas">Leyendas</a></li>
@@ -4030,7 +4670,7 @@ body::after {
                     { name: 'Thibaut Courtois', pos: 'Portero', note: 'Referente bajo palos' }
                 ],
                 squad: [{ name: 'Thibaut Courtois', pos: 'Portero' }, { name: 'Andriy Lunin', pos: 'Portero' }, { name: 'Dani Carvajal', pos: 'Lateral' }, { name: 'Éder Militão', pos: 'Central' }, { name: 'Antonio Rüdiger', pos: 'Central' }, { name: 'Ferland Mendy', pos: 'Lateral' }, { name: 'Fran García', pos: 'Lateral' }, { name: 'Aurélien Tchouaméni', pos: 'Centrocampista' }, { name: 'Federico Valverde', pos: 'Centrocampista' }, { name: 'Jude Bellingham', pos: 'Centrocampista' }, { name: 'Eduardo Camavinga', pos: 'Centrocampista' }, { name: 'Vinícius Jr', pos: 'Extremo' }, { name: 'Rodrygo', pos: 'Extremo' }, { name: 'Kylian Mbappé', pos: 'Delantero' }, { name: 'Endrick', pos: 'Delantero' }, { name: 'Brahim Díaz', pos: 'Mediapunta' }],
-                row: { pos:1, zone:'zone-champ', pj:14, g:11, e:2, p:1, gf:35, gc:10, dg:'+25', pts:35 }
+                row: { pos:2, zone:'zone-champ', pj:17, g:13, e:1, p:3, gf:44, gc:14, dg:'+30', pts:40 }
             },
             barcelona: {
                 id: 'barcelona', name: 'FC Barcelona', initials: 'FCB', league: 'primera',
@@ -4051,7 +4691,7 @@ body::after {
                     { name: 'Frenkie de Jong', pos: 'Centrocampista', note: 'Equilibrio del equipo' }
                 ],
                 squad: [{ name: 'Marc-André ter Stegen', pos: 'Portero' }, { name: 'Iñaki Peña', pos: 'Portero' }, { name: 'Jules Koundé', pos: 'Lateral' }, { name: 'Pau Cubarsí', pos: 'Central' }, { name: 'Ronald Araújo', pos: 'Central' }, { name: 'Alejandro Balde', pos: 'Lateral' }, { name: 'Andreas Christensen', pos: 'Central' }, { name: 'Pedri', pos: 'Centrocampista' }, { name: 'Gavi', pos: 'Centrocampista' }, { name: 'Frenkie de Jong', pos: 'Centrocampista' }, { name: 'Fermín López', pos: 'Centrocampista' }, { name: 'Lamine Yamal', pos: 'Extremo' }, { name: 'Raphinha', pos: 'Extremo' }, { name: 'Robert Lewandowski', pos: 'Delantero' }, { name: 'Ferran Torres', pos: 'Delantero' }, { name: 'Dani Olmo', pos: 'Mediapunta' }],
-                row: { pos:2, zone:'zone-champ', pj:14, g:10, e:3, p:1, gf:32, gc:12, dg:'+20', pts:33 }
+                row: { pos:1, zone:'zone-champ', pj:17, g:16, e:0, p:1, gf:68, gc:18, dg:'+50', pts:48 }
             },
             atletico: {
                 id: 'atletico', name: 'Atlético de Madrid', initials: 'ATM', league: 'primera',
@@ -4072,7 +4712,7 @@ body::after {
                     { name: 'Rodrigo De Paul', pos: 'Centrocampista', note: 'Liderazgo y llegada' }
                 ],
                 squad: [{ name: 'Jan Oblak', pos: 'Portero' }, { name: 'Juan Musso', pos: 'Portero' }, { name: 'Nahuel Molina', pos: 'Lateral' }, { name: 'José María Giménez', pos: 'Central' }, { name: 'Robin Le Normand', pos: 'Central' }, { name: 'Reinildo', pos: 'Lateral' }, { name: 'César Azpilicueta', pos: 'Lateral' }, { name: 'Rodrigo De Paul', pos: 'Centrocampista' }, { name: 'Koke', pos: 'Centrocampista' }, { name: 'Pablo Barrios', pos: 'Centrocampista' }, { name: 'Marcos Llorente', pos: 'Centrocampista' }, { name: 'Antoine Griezmann', pos: 'Delantero' }, { name: 'Julián Álvarez', pos: 'Delantero' }, { name: 'Álvaro Morata', pos: 'Delantero' }, { name: 'Samuel Lino', pos: 'Extremo' }, { name: 'Alexander Sørloth', pos: 'Delantero' }],
-                row: { pos:3, zone:'zone-europe', pj:14, g:9, e:3, p:2, gf:26, gc:14, dg:'+12', pts:30 }
+                row: { pos:3, zone:'zone-europe', pj:17, g:11, e:2, p:4, gf:37, gc:22, dg:'+15', pts:35 }
             },
             athletic: {
                 id: 'athletic', name: 'Athletic Club', initials: 'ATH', league: 'primera',
@@ -4093,7 +4733,7 @@ body::after {
                     { name: 'Unai Simón', pos: 'Portero', note: 'Portero de la selección' }
                 ],
                 squad: [{ name: 'Unai Simón', pos: 'Portero' }, { name: 'Julen Agirrezabala', pos: 'Portero' }, { name: 'Aitor Paredes', pos: 'Central' }, { name: 'Yeray Álvarez', pos: 'Central' }, { name: 'Dani Vivian', pos: 'Central' }, { name: 'Yuri Berchiche', pos: 'Lateral' }, { name: 'Óscar de Marcos', pos: 'Lateral' }, { name: 'Mikel Vesga', pos: 'Centrocampista' }, { name: 'Oihan Sancet', pos: 'Mediapunta' }, { name: 'Beñat Prados', pos: 'Centrocampista' }, { name: 'Nico Williams', pos: 'Extremo' }, { name: 'Iñaki Williams', pos: 'Delantero' }, { name: 'Gorka Guruzeta', pos: 'Delantero' }, { name: 'Álex Berenguer', pos: 'Extremo' }, { name: 'Unai Gómez', pos: 'Centrocampista' }],
-                row: { pos:4, zone:'zone-europe', pj:14, g:8, e:4, p:2, gf:24, gc:13, dg:'+11', pts:28 }
+                row: { pos:7, zone:'', pj:16, g:6, e:6, p:4, gf:26, gc:17, dg:'+9', pts:24 }
             },
             villarreal: {
                 id: 'villarreal', name: 'Villarreal CF', initials: 'VIL', league: 'primera',
@@ -4114,7 +4754,7 @@ body::after {
                     { name: 'Dani Parejo', pos: 'Centrocampista', note: 'Visión y temple' }
                 ],
                 squad: [{ name: 'Filip Jörgensen', pos: 'Portero' }, { name: 'Diego Conde', pos: 'Portero' }, { name: 'Yerson Mosquera', pos: 'Central' }, { name: 'Raúl Albiol', pos: 'Central' }, { name: 'Eric Bailly', pos: 'Central' }, { name: 'Sergi Cardona', pos: 'Lateral' }, { name: 'Kiko Femenía', pos: 'Lateral' }, { name: 'Dani Parejo', pos: 'Centrocampista' }, { name: 'Álex Baena', pos: 'Centrocampista' }, { name: 'Pape Gueye', pos: 'Centrocampista' }, { name: 'Yeremy Pino', pos: 'Extremo' }, { name: 'Gerard Moreno', pos: 'Delantero' }, { name: 'Ayoze Pérez', pos: 'Delantero' }, { name: 'Thierno Barry', pos: 'Delantero' }, { name: 'Ilias Akhomach', pos: 'Extremo' }],
-                row: { pos:5, zone:'', pj:14, g:7, e:4, p:3, gf:22, gc:16, dg:'+6', pts:25 }
+                row: { pos:8, zone:'', pj:16, g:7, e:3, p:6, gf:26, gc:20, dg:'+6', pts:24 }
             },
             realsociedad: {
                 id: 'realsociedad', name: 'Real Sociedad', initials: 'RSO', league: 'primera',
@@ -4135,7 +4775,7 @@ body::after {
                     { name: 'Álex Remiro', pos: 'Portero', note: 'Seguridad bajo palos' }
                 ],
                 squad: [{ name: 'Álex Remiro', pos: 'Portero' }, { name: 'Unai Marrero', pos: 'Portero' }, { name: 'Aritz Elustondo', pos: 'Central' }, { name: 'Robin Le Normand', pos: 'Central' }, { name: 'Igor Zubeldia', pos: 'Central' }, { name: 'Aihen Muñoz', pos: 'Lateral' }, { name: 'Hamari Traoré', pos: 'Lateral' }, { name: 'Martín Zubimendi', pos: 'Centrocampista' }, { name: 'Brais Méndez', pos: 'Centrocampista' }, { name: 'Takefusa Kubo', pos: 'Extremo' }, { name: 'Mikel Oyarzabal', pos: 'Delantero' }, { name: 'Ander Barrenetxea', pos: 'Extremo' }, { name: 'Umar Sadiq', pos: 'Delantero' }, { name: 'Sheraldo Becker', pos: 'Extremo' }, { name: 'Benat Turrientes', pos: 'Centrocampista' }],
-                row: { pos:6, zone:'', pj:14, g:6, e:5, p:3, gf:20, gc:15, dg:'+5', pts:23 }
+                row: { pos:6, zone:'', pj:17, g:8, e:1, p:8, gf:28, gc:34, dg:'-6', pts:25 }
             },
             betis: {
                 id: 'betis', name: 'Real Betis', initials: 'BET', league: 'primera',
@@ -4156,7 +4796,7 @@ body::after {
                     { name: 'Rui Silva', pos: 'Portero', note: 'Reflejos decisivos' }
                 ],
                 squad: [{ name: 'Rui Silva', pos: 'Portero' }, { name: 'Adrián', pos: 'Portero' }, { name: 'Héctor Bellerín', pos: 'Lateral' }, { name: 'Natan', pos: 'Central' }, { name: 'Diego Llorente', pos: 'Central' }, { name: 'Ricardo Rodríguez', pos: 'Lateral' }, { name: 'Youssouf Sabaly', pos: 'Lateral' }, { name: 'Johnny Cardoso', pos: 'Centrocampista' }, { name: 'Pablo Fornals', pos: 'Centrocampista' }, { name: 'Isco', pos: 'Mediapunta' }, { name: 'Abde Ezzalzouli', pos: 'Extremo' }, { name: 'Ayoze Pérez', pos: 'Delantero' }, { name: 'Chimy Ávila', pos: 'Delantero' }, { name: 'William Carvalho', pos: 'Centrocampista' }, { name: 'Rodri Ríos', pos: 'Centrocampista' }],
-                row: { pos:7, zone:'', pj:14, g:6, e:3, p:5, gf:19, gc:18, dg:'+1', pts:21 }
+                row: { pos:4, zone:'zone-europe', pj:16, g:9, e:4, p:3, gf:28, gc:23, dg:'+5', pts:31 }
             },
             sevilla: {
                 id: 'sevilla', name: 'Sevilla FC', initials: 'SEV', league: 'primera',
@@ -4177,7 +4817,7 @@ body::after {
                     { name: 'Ørjan Nyland', pos: 'Portero', note: 'Seguridad' }
                 ],
                 squad: [{ name: 'Ørjan Nyland', pos: 'Portero' }, { name: 'Álvaro Fernández', pos: 'Portero' }, { name: 'Jesús Navas', pos: 'Lateral' }, { name: 'Loïc Badé', pos: 'Central' }, { name: 'Kike Salas', pos: 'Central' }, { name: 'Adrià Pedrosa', pos: 'Lateral' }, { name: 'José Ángel Carmona', pos: 'Lateral' }, { name: 'Ivan Rakitić', pos: 'Centrocampista' }, { name: 'Lucien Agoumé', pos: 'Centrocampista' }, { name: 'Youssef En-Nesyri', pos: 'Delantero' }, { name: 'Dodi Lukebakio', pos: 'Extremo' }, { name: 'Isaac Romero', pos: 'Delantero' }, { name: 'Suso', pos: 'Extremo' }, { name: 'Juanlu Sánchez', pos: 'Centrocampista' }, { name: 'Nemanja Gudelj', pos: 'Centrocampista' }],
-                row: { pos:8, zone:'', pj:14, g:5, e:4, p:5, gf:17, gc:19, dg:'-2', pts:19 }
+                row: { pos:5, zone:'', pj:16, g:7, e:5, p:4, gf:28, gc:23, dg:'+5', pts:26 }
             },
             valencia: {
                 id: 'valencia', name: 'Valencia CF', initials: 'VCF', league: 'primera',
@@ -4198,7 +4838,7 @@ body::after {
                     { name: 'Giorgi Mamardashvili', pos: 'Portero', note: 'Gran proyección' }
                 ],
                 squad: [{ name: 'Giorgi Mamardashvili', pos: 'Portero' }, { name: 'Stole Dimitrievski', pos: 'Portero' }, { name: 'Thierry Correia', pos: 'Lateral' }, { name: 'Cristhian Mosquera', pos: 'Central' }, { name: 'Yarek Gasiorowski', pos: 'Central' }, { name: 'José Gayà', pos: 'Lateral' }, { name: 'Jesús Vázquez', pos: 'Lateral' }, { name: 'Pepelu', pos: 'Centrocampista' }, { name: 'Javi Guerra', pos: 'Centrocampista' }, { name: 'André Almeida', pos: 'Centrocampista' }, { name: 'Hugo Duro', pos: 'Delantero' }, { name: 'Diego López', pos: 'Extremo' }, { name: 'Fran Pérez', pos: 'Extremo' }, { name: 'Rafa Mir', pos: 'Delantero' }, { name: 'Dani Gómez', pos: 'Delantero' }],
-                row: { pos:9, zone:'', pj:14, g:4, e:5, p:5, gf:16, gc:20, dg:'-4', pts:17 }
+                row: { pos:9, zone:'', pj:16, g:4, e:5, p:7, gf:15, gc:23, dg:'-8', pts:17 }
             },
             girona: {
                 id: 'girona', name: 'Girona FC', initials: 'GIR', league: 'primera',
@@ -4219,7 +4859,7 @@ body::after {
                     { name: 'Paulo Gazzaniga', pos: 'Portero', note: 'Seguridad' }
                 ],
                 squad: [{ name: 'Paulo Gazzaniga', pos: 'Portero' }, { name: 'Juan Carlos', pos: 'Portero' }, { name: 'Arnau Martínez', pos: 'Lateral' }, { name: 'Daley Blind', pos: 'Central' }, { name: 'Ladislav Krejčí', pos: 'Central' }, { name: 'Miguel Gutiérrez', pos: 'Lateral' }, { name: 'Portu', pos: 'Extremo' }, { name: 'Yangel Herrera', pos: 'Centrocampista' }, { name: 'Iván Martín', pos: 'Centrocampista' }, { name: 'Viktor Tsygankov', pos: 'Extremo' }, { name: 'Cristhian Stuani', pos: 'Delantero' }, { name: 'Abel Ruiz', pos: 'Delantero' }, { name: 'Yáser Asprilla', pos: 'Centrocampista' }, { name: 'Arnaut Danjuma', pos: 'Extremo' }],
-                row: { pos:10, zone:'zone-relegate', pj:14, g:3, e:4, p:7, gf:14, gc:24, dg:'-10', pts:13 }
+                row: { pos:10, zone:'zone-relegate', pj:16, g:3, e:4, p:9, gf:14, gc:26, dg:'-12', pts:13 }
             },
             // Segunda
             levante: {
@@ -4439,7 +5079,13 @@ body::after {
             const segundaBody = document.getElementById('segundaBody');
             if (!primeraBody || !segundaBody) return;
 
-            const primera = Object.values(teams).filter(t => t.league === 'primera').sort((a,b) => a.row.pos - b.row.pos);
+            const primera = Object.values(teams).filter(t => t.league === 'primera').sort((a,b) => {
+                if (b.row.pts !== a.row.pts) return b.row.pts - a.row.pts;
+                const dgA = parseInt(String(a.row.dg).replace('+',''), 10) || 0;
+                const dgB = parseInt(String(b.row.dg).replace('+',''), 10) || 0;
+                if (dgB !== dgA) return dgB - dgA;
+                return b.row.gf - a.row.gf;
+            }).map((t, i) => { t.row.pos = i + 1; return t; });
             const segunda = Object.values(teams).filter(t => t.league === 'segunda').sort((a,b) => a.row.pos - b.row.pos);
 
             function rowHtml(t) {
@@ -4736,9 +5382,11 @@ body::after {
             });
         }
 
-        // Preload all league stars into players & chat list
+        // Preload league stars into players & chat list (hasta Valencia; sin Girona ni Segunda)
         (function preloadLeagueStars() {
+            var excludeFrom = { girona:1, levante:1, oviedo:1, espanyol:1, racing:1, elche:1, zaragoza:1, sportiggijon:1, tenerife:1, burgos:1, racingferrol:1 };
             Object.values(teams).forEach(t => {
+                if (excludeFrom[t.id]) return;
                 t.stars.forEach((star, i) => {
                     const pid = t.id + '_star_' + i;
                     if (players.find(x => x.id === pid)) return;
@@ -8305,36 +8953,110 @@ body::after {
                 });
             }
 
-            // Flags quiz
+            // Flags quiz — partidas de 8 banderas + ranking
             const FLAGS = [
-                { e: '🇪🇸', n: 'España' }, { e: '🇧🇷', n: 'Brasil' }, { e: '🇦🇷', n: 'Argentina' },
-                { e: '🇫🇷', n: 'Francia' }, { e: '🇩🇪', n: 'Alemania' }, { e: '🇮🇹', n: 'Italia' },
-                { e: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', n: 'Inglaterra' }, { e: '🇵🇹', n: 'Portugal' }, { e: '🇳🇱', n: 'Países Bajos' },
-                { e: '🇧🇪', n: 'Bélgica' }, { e: '🇺🇾', n: 'Uruguay' }, { e: '🇲🇽', n: 'México' },
-                { e: '🇯🇵', n: 'Japón' }, { e: '🇭🇷', n: 'Croacia' }, { e: '🇲🇦', n: 'Marruecos' },
-                { e: '🇨🇴', n: 'Colombia' }, { e: '🇨🇱', n: 'Chile' }, { e: '🇺🇸', n: 'Estados Unidos' }
+                /* Europa */
+                { c: 'es', n: 'España' }, { c: 'fr', n: 'Francia' }, { c: 'de', n: 'Alemania' },
+                { c: 'it', n: 'Italia' }, { c: 'pt', n: 'Portugal' }, { c: 'nl', n: 'Países Bajos' },
+                { c: 'be', n: 'Bélgica' }, { c: 'gb-eng', n: 'Inglaterra' }, { c: 'gb-sct', n: 'Escocia' },
+                { c: 'gb-wls', n: 'Gales' }, { c: 'ie', n: 'Irlanda' }, { c: 'ch', n: 'Suiza' },
+                { c: 'at', n: 'Austria' }, { c: 'pl', n: 'Polonia' }, { c: 'cz', n: 'Chequia' },
+                { c: 'sk', n: 'Eslovaquia' }, { c: 'hu', n: 'Hungría' }, { c: 'ro', n: 'Rumanía' },
+                { c: 'bg', n: 'Bulgaria' }, { c: 'gr', n: 'Grecia' }, { c: 'hr', n: 'Croacia' },
+                { c: 'rs', n: 'Serbia' }, { c: 'ba', n: 'Bosnia y Herzegovina' }, { c: 'si', n: 'Eslovenia' },
+                { c: 'me', n: 'Montenegro' }, { c: 'al', n: 'Albania' }, { c: 'mk', n: 'Macedonia del Norte' },
+                { c: 'xk', n: 'Kosovo' }, { c: 'se', n: 'Suecia' }, { c: 'no', n: 'Noruega' },
+                { c: 'dk', n: 'Dinamarca' }, { c: 'fi', n: 'Finlandia' }, { c: 'is', n: 'Islandia' },
+                { c: 'ee', n: 'Estonia' }, { c: 'lv', n: 'Letonia' }, { c: 'lt', n: 'Lituania' },
+                { c: 'ua', n: 'Ucrania' }, { c: 'by', n: 'Bielorrusia' }, { c: 'md', n: 'Moldavia' },
+                { c: 'ru', n: 'Rusia' }, { c: 'tr', n: 'Turquía' }, { c: 'cy', n: 'Chipre' },
+                { c: 'mt', n: 'Malta' }, { c: 'lu', n: 'Luxemburgo' }, { c: 'ad', n: 'Andorra' },
+                /* América */
+                { c: 'br', n: 'Brasil' }, { c: 'ar', n: 'Argentina' }, { c: 'uy', n: 'Uruguay' },
+                { c: 'py', n: 'Paraguay' }, { c: 'cl', n: 'Chile' }, { c: 'bo', n: 'Bolivia' },
+                { c: 'pe', n: 'Perú' }, { c: 'ec', n: 'Ecuador' }, { c: 'co', n: 'Colombia' },
+                { c: 've', n: 'Venezuela' }, { c: 'mx', n: 'México' }, { c: 'us', n: 'Estados Unidos' },
+                { c: 'ca', n: 'Canadá' }, { c: 'cr', n: 'Costa Rica' }, { c: 'pa', n: 'Panamá' },
+                { c: 'gt', n: 'Guatemala' }, { c: 'hn', n: 'Honduras' }, { c: 'sv', n: 'El Salvador' },
+                { c: 'ni', n: 'Nicaragua' }, { c: 'cu', n: 'Cuba' }, { c: 'do', n: 'República Dominicana' },
+                { c: 'jm', n: 'Jamaica' }, { c: 'tt', n: 'Trinidad y Tobago' }, { c: 'ht', n: 'Haití' },
+                /* África */
+                { c: 'ma', n: 'Marruecos' }, { c: 'dz', n: 'Argelia' }, { c: 'tn', n: 'Túnez' },
+                { c: 'ly', n: 'Libia' }, { c: 'eg', n: 'Egipto' }, { c: 'sd', n: 'Sudán' },
+                { c: 'sn', n: 'Senegal' }, { c: 'ng', n: 'Nigeria' }, { c: 'gh', n: 'Ghana' },
+                { c: 'ci', n: 'Costa de Marfil' }, { c: 'cm', n: 'Camerún' }, { c: 'ml', n: 'Malí' },
+                { c: 'bf', n: 'Burkina Faso' }, { c: 'gn', n: 'Guinea' }, { c: 'za', n: 'Sudáfrica' },
+                { c: 'ao', n: 'Angola' }, { c: 'mz', n: 'Mozambique' }, { c: 'ke', n: 'Kenia' },
+                { c: 'et', n: 'Etiopía' }, { c: 'tz', n: 'Tanzania' }, { c: 'ug', n: 'Uganda' },
+                { c: 'cd', n: 'RD del Congo' }, { c: 'cg', n: 'Congo' }, { c: 'rw', n: 'Ruanda' },
+                /* Asia */
+                { c: 'jp', n: 'Japón' }, { c: 'kr', n: 'Corea del Sur' }, { c: 'kp', n: 'Corea del Norte' },
+                { c: 'cn', n: 'China' }, { c: 'tw', n: 'Taiwán' }, { c: 'mn', n: 'Mongolia' },
+                { c: 'in', n: 'India' }, { c: 'pk', n: 'Pakistán' }, { c: 'bd', n: 'Bangladés' },
+                { c: 'lk', n: 'Sri Lanka' }, { c: 'np', n: 'Nepal' }, { c: 'th', n: 'Tailandia' },
+                { c: 'vn', n: 'Vietnam' }, { c: 'kh', n: 'Camboya' }, { c: 'my', n: 'Malasia' },
+                { c: 'sg', n: 'Singapur' }, { c: 'id', n: 'Indonesia' }, { c: 'ph', n: 'Filipinas' },
+                { c: 'sa', n: 'Arabia Saudí' }, { c: 'ae', n: 'Emiratos Árabes' }, { c: 'qa', n: 'Catar' },
+                { c: 'kw', n: 'Kuwait' }, { c: 'bh', n: 'Baréin' }, { c: 'om', n: 'Omán' },
+                { c: 'iq', n: 'Irak' }, { c: 'ir', n: 'Irán' }, { c: 'il', n: 'Israel' },
+                { c: 'jo', n: 'Jordania' }, { c: 'lb', n: 'Líbano' }, { c: 'sy', n: 'Siria' },
+                { c: 'kz', n: 'Kazajistán' }, { c: 'uz', n: 'Uzbekistán' }, { c: 'ge', n: 'Georgia' },
+                { c: 'am', n: 'Armenia' }, { c: 'az', n: 'Azerbaiyán' },
+                /* Oceanía */
+                { c: 'au', n: 'Australia' }, { c: 'nz', n: 'Nueva Zelanda' }, { c: 'fj', n: 'Fiyi' },
+                { c: 'pg', n: 'Papúa Nueva Guinea' }, { c: 'ws', n: 'Samoa' }
             ];
-            let flagScore = 0, flagRound = 1, flagCurrent = null, flagLocked = false;
+            function flagUrl(code) {
+                return 'https://flagcdn.com/w320/' + code + '.png';
+            }
+            var FLAG_ROUND_SIZE = 8;
+            var flagScore = 0, flagIndex = 0, flagGame = 1, flagLocked = false;
+            var flagDeck = [];
+            var flagCurrent = null;
+            var flagTotalPoints = 0; // acumulado histórico en sesión
+
             function shuffle(a) {
-                const arr = a.slice();
-                for (let i = arr.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+                var arr = a.slice();
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
                 }
                 return arr;
             }
+            function startFlagGame() {
+                flagScore = 0;
+                flagIndex = 0;
+                flagLocked = false;
+                flagDeck = shuffle(FLAGS).slice(0, FLAG_ROUND_SIZE);
+                document.getElementById('flagScore').textContent = '0';
+                document.getElementById('flagRound').textContent = '1';
+                document.getElementById('flagGame').textContent = String(flagGame);
+                document.getElementById('flagNextBtn').style.display = 'none';
+                document.getElementById('flagNewGameBtn').style.display = 'none';
+                document.getElementById('flagOptions').style.display = '';
+                loadFlag();
+            }
             function loadFlag() {
                 flagLocked = false;
-                flagCurrent = FLAGS[Math.floor(Math.random() * FLAGS.length)];
-                document.getElementById('flagEmoji').textContent = flagCurrent.e;
-                document.getElementById('flagFeedback').textContent = '';
+                flagCurrent = flagDeck[flagIndex];
+                var flagBox = document.getElementById('flagEmoji');
+                var flagImg = document.getElementById('flagImg');
+                if (flagImg) {
+                    flagImg.src = flagUrl(flagCurrent.c);
+                    flagImg.alt = 'Bandera';
+                } else if (flagBox) {
+                    flagBox.innerHTML = '<img id="flagImg" src="' + flagUrl(flagCurrent.c) + '" alt="Bandera" width="320" height="213">';
+                }
+                document.getElementById('flagFeedback').textContent = 'Bandera ' + (flagIndex + 1) + ' de ' + FLAG_ROUND_SIZE;
                 document.getElementById('flagFeedback').className = 'guess-feedback';
-                document.getElementById('flagScore').textContent = flagScore;
-                document.getElementById('flagRound').textContent = flagRound;
+                document.getElementById('flagScore').textContent = String(flagScore);
+                document.getElementById('flagRound').textContent = String(flagIndex + 1);
                 document.getElementById('flagNextBtn').style.display = 'none';
-                const wrong = shuffle(FLAGS.filter(function(f) { return f.n !== flagCurrent.n; })).slice(0, 3).map(function(f) { return f.n; });
-                const opts = shuffle(wrong.concat([flagCurrent.n]));
-                const box = document.getElementById('flagOptions');
+                document.getElementById('flagNewGameBtn').style.display = 'none';
+                var wrong = shuffle(FLAGS.filter(function(f) { return f.n !== flagCurrent.n; })).slice(0, 3).map(function(f) { return f.n; });
+                var opts = shuffle(wrong.concat([flagCurrent.n]));
+                var box = document.getElementById('flagOptions');
+                box.style.display = '';
                 box.innerHTML = opts.map(function(n) {
                     return '<button type="button" data-n="' + n + '">' + n + '</button>';
                 }).join('');
@@ -8342,7 +9064,7 @@ body::after {
                     b.addEventListener('click', function() {
                         if (flagLocked) return;
                         flagLocked = true;
-                        const ok = b.getAttribute('data-n') === flagCurrent.n;
+                        var ok = b.getAttribute('data-n') === flagCurrent.n;
                         if (ok) {
                             flagScore++;
                             b.classList.add('correct');
@@ -8356,17 +9078,57 @@ body::after {
                             document.getElementById('flagFeedback').textContent = 'Era ' + flagCurrent.n;
                             document.getElementById('flagFeedback').className = 'guess-feedback bad';
                         }
-                        document.getElementById('flagScore').textContent = flagScore;
-                        document.getElementById('flagNextBtn').style.display = 'inline-block';
+                        document.getElementById('flagScore').textContent = String(flagScore);
+                        // última bandera?
+                        if (flagIndex >= FLAG_ROUND_SIZE - 1) {
+                            document.getElementById('flagNextBtn').style.display = 'none';
+                            finishFlagGame();
+                        } else {
+                            document.getElementById('flagNextBtn').style.display = 'inline-block';
+                        }
                     });
                 });
             }
+            function finishFlagGame() {
+                flagTotalPoints += flagScore;
+                try {
+                    var prev = parseInt(localStorage.getItem('fw_flag_best') || '0', 10) || 0;
+                    if (flagScore > prev) localStorage.setItem('fw_flag_best', String(flagScore));
+                    // puntos acumulados para ranking general
+                    var acc = parseInt(localStorage.getItem('fw_flag_score') || '0', 10) || 0;
+                    acc += flagScore;
+                    localStorage.setItem('fw_flag_score', String(acc));
+                    // mejor de una partida también se manda al ranking
+                    if (typeof window.fxLbSubmit === 'function') {
+                        window.fxLbSubmit('flag', acc);
+                    }
+                } catch (e) {}
+                var msg = 'Partida terminada: ' + flagScore + '/8 aciertos. +' + flagScore + ' pts al ranking.';
+                if (flagScore === 8) msg = '¡Perfecto! 8/8. +8 pts al ranking.';
+                document.getElementById('flagFeedback').textContent = msg;
+                document.getElementById('flagFeedback').className = 'guess-feedback ok';
+                document.getElementById('flagOptions').style.display = 'none';
+                document.getElementById('flagNewGameBtn').style.display = 'inline-block';
+            }
             function initFlags() {
-                const next = document.getElementById('flagNextBtn');
-                if (!next || next.dataset.bound) return;
-                next.dataset.bound = '1';
-                next.addEventListener('click', function() { flagRound++; loadFlag(); });
-                loadFlag();
+                var next = document.getElementById('flagNextBtn');
+                var neu = document.getElementById('flagNewGameBtn');
+                if (!next) return;
+                if (!next.dataset.bound) {
+                    next.dataset.bound = '1';
+                    next.addEventListener('click', function() {
+                        flagIndex++;
+                        loadFlag();
+                    });
+                }
+                if (neu && !neu.dataset.bound) {
+                    neu.dataset.bound = '1';
+                    neu.addEventListener('click', function() {
+                        flagGame++;
+                        startFlagGame();
+                    });
+                }
+                startFlagGame();
             }
 
             // Pixel penalty
@@ -8605,7 +9367,7 @@ body::after {
                 }
                 if (mode.type === 'flag') {
                     const f = FLAGS[seededIndex(FLAGS.length)];
-                    body.innerHTML = '<div class="flag-quiz-flag">' + f.e + '</div><div class="flag-options" id="dailyOpts"></div>';
+                    body.innerHTML = '<div class="flag-quiz-flag"><img src="' + flagUrl(f.c) + '" alt="Bandera" width="320" height="213"></div><div class="flag-options" id="dailyOpts"></div>';
                     const wrong = shuffle(FLAGS.filter(function(x) { return x.n !== f.n; })).slice(0, 3).map(function(x) { return x.n; });
                     const opts = shuffle(wrong.concat([f.n]));
                     const box = document.getElementById('dailyOpts');
@@ -8655,6 +9417,952 @@ body::after {
             }
         })();
 
+</script>
+<script>
+/* Carrusel del hero: cambia cada 5 segundos */
+(function () {
+  function initHeroCarousel() {
+    var slides = document.querySelectorAll('.hero-slide');
+    var dots = document.querySelectorAll('.hero-dot');
+    if (!slides.length) return;
+
+    var current = 0;
+    var timer = null;
+    var INTERVAL = 5000;
+
+    function goTo(index) {
+      if (slides[current]) slides[current].classList.remove('is-active');
+      if (dots[current]) dots[current].classList.remove('is-active');
+      current = ((index % slides.length) + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      if (dots[current]) dots[current].classList.add('is-active');
+    }
+
+    function next() { goTo(current + 1); }
+
+    function start() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(next, INTERVAL);
+    }
+
+    for (var i = 0; i < dots.length; i++) {
+      (function (dot) {
+        dot.addEventListener('click', function () {
+          var n = parseInt(dot.getAttribute('data-slide'), 10);
+          if (isNaN(n)) return;
+          goTo(n);
+          start();
+        });
+      })(dots[i]);
+    }
+
+    // Asegura estado inicial
+    goTo(0);
+    start();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroCarousel);
+  } else {
+    initHeroCarousel();
+  }
+})();
+</script>
+
+<script>
+/* Menús: subapartados top + grupos side */
+(function() {
+  document.querySelectorAll('.nav-sub-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var item = btn.closest('.nav-item');
+      document.querySelectorAll('.nav-item.open').forEach(function(x) {
+        if (x !== item) x.classList.remove('open');
+      });
+      item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item.open').forEach(function(x) { x.classList.remove('open'); });
+  });
+  document.querySelectorAll('.side-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var links = btn.parentElement.querySelector('.side-group-links');
+      if (!links) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (open) links.setAttribute('hidden', '');
+      else links.removeAttribute('hidden');
+    });
+  });
+})();
+</script>
+
+<script>
+/* Tema claro / oscuro */
+(function() {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var meta = document.getElementById('metaThemeColor');
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('fx_theme', theme); } catch(e) {}
+    if (btn) btn.textContent = theme === 'light' ? '☀️' : '🌙';
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6f8' : '#07060c');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('fx_theme'); } catch(e) {}
+  if (saved === 'light' || saved === 'dark') apply(saved);
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) apply('light');
+  else apply('dark');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      apply(next);
+    });
+  }
+})();
+</script>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('backToTop');
+  if (!btn) return;
+  function onScroll(){
+    if (window.scrollY > 400) btn.classList.add('is-visible');
+    else btn.classList.remove('is-visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script>
+/* Ranking minijuegos (localStorage multi-apodo en este dispositivo) */
+(function() {
+  var KEY = 'fw_lb_v1';
+  var NAME_KEY = 'fw_name';
+  var currentTab = 'total';
+  var labels = {
+    total: 'Puntos',
+    snake: 'Snake',
+    moles: 'Topos',
+    react: 'ms (menor mejor)',
+    pen: 'Goles',
+    quiz: 'Quiz',
+    guess: 'Aciertos',
+    daily: 'Racha',
+    flag: 'Banderas'
+  };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      return list;
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+  }
+  function getName() {
+    try { return (localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setName(n) {
+    n = String(n || '').trim().slice(0, 16);
+    try { localStorage.setItem(NAME_KEY, n); } catch (e) {}
+    return n;
+  }
+  function emptyScores() {
+    return { snake: 0, moles: 0, react: 0, pen: 0, quiz: 0, guess: 0, daily: 0, flag: 0, total: 0 };
+  }
+  function calcTotal(s) {
+    // Reacción: cuanto menor ms, más puntos (cap)
+    var reactPts = s.react > 0 ? Math.max(0, Math.round((800 - s.react) / 8)) : 0;
+    return (s.snake || 0) * 2 + (s.moles || 0) * 3 + reactPts + (s.pen || 0) * 5 + (s.quiz || 0) * 4 + (s.guess || 0) * 3 + (s.daily || 0) * 6 + (s.flag || 0) * 5;
+  }
+  function ensurePlayer(name) {
+    var list = load();
+    var p = list.find(function(x) { return x.name.toLowerCase() === name.toLowerCase(); });
+    if (!p) {
+      p = { name: name, scores: emptyScores(), updated: Date.now() };
+      list.push(p);
+    }
+    if (!p.scores) p.scores = emptyScores();
+    return { list: list, player: p };
+  }
+  function seedIfEmpty() {
+    var list = load();
+    if (list.length) return;
+    var demo = [
+      { name: 'Mágico', scores: { snake: 42, moles: 28, react: 210, pen: 5, quiz: 12, guess: 8, daily: 4, flag: 18 } },
+      { name: 'LaRoca', scores: { snake: 35, moles: 22, react: 245, pen: 4, quiz: 9, guess: 6, daily: 3, flag: 14 } },
+      { name: 'Cruyffito', scores: { snake: 28, moles: 18, react: 260, pen: 3, quiz: 15, guess: 10, daily: 2 } },
+      { name: 'Portero10', scores: { snake: 20, moles: 15, react: 190, pen: 6, quiz: 7, guess: 4, daily: 5 } },
+      { name: 'CanteraX', scores: { snake: 15, moles: 12, react: 300, pen: 2, quiz: 6, guess: 5, daily: 1 } }
+    ];
+    demo.forEach(function(d) {
+      d.scores.total = calcTotal(d.scores);
+      d.updated = Date.now() - Math.random() * 1e7;
+    });
+    save(demo);
+  }
+  function submitScore(game, value) {
+    var name = getName();
+    if (!name) return;
+    value = Number(value) || 0;
+    var pack = ensurePlayer(name);
+    var s = pack.player.scores;
+    var better = false;
+    if (game === 'react') {
+      // lower is better; 0 means unset
+      if (!s.react || value < s.react) { s.react = value; better = true; }
+    } else {
+      if (value > (s[game] || 0)) { s[game] = value; better = true; }
+    }
+    if (better) {
+      s.total = calcTotal(s);
+      pack.player.updated = Date.now();
+      save(pack.list);
+      render();
+    }
+  }
+  // Expose globally so games can call
+  window.fxLbSubmit = submitScore;
+  window.fxLbRender = render;
+
+  function sorted(tab) {
+    var list = load().slice();
+    list.forEach(function(p) {
+      if (!p.scores) p.scores = emptyScores();
+      p.scores.total = calcTotal(p.scores);
+    });
+    if (tab === 'react') {
+      return list.filter(function(p) { return p.scores.react > 0; })
+        .sort(function(a, b) { return a.scores.react - b.scores.react; });
+    }
+    return list.sort(function(a, b) {
+      return (b.scores[tab] || 0) - (a.scores[tab] || 0);
+    });
+  }
+  function render() {
+    var body = document.getElementById('lbBody');
+    if (!body) return;
+    var me = getName().toLowerCase();
+    var rows = sorted(currentTab).slice(0, 10);
+    if (!rows.length) {
+      body.innerHTML = '<p class="lb-empty">Aún no hay puntuaciones. Juega y guarda tu apodo.</p>';
+      return;
+    }
+    var html = '<table class="lb-table"><thead><tr><th>#</th><th>Jugador</th><th style="text-align:right">' + (labels[currentTab] || 'Pts') + '</th></tr></thead><tbody>';
+    rows.forEach(function(p, i) {
+      var val = p.scores[currentTab] || 0;
+      if (currentTab === 'react') val = val + ' ms';
+      var cls = (me && p.name.toLowerCase() === me) ? ' class="me"' : '';
+      html += '<tr' + cls + '><td class="pos">' + (i + 1) + '</td><td>' + p.name.replace(/</g,'&lt;') + '</td><td class="pts">' + val + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    body.innerHTML = html;
+  }
+
+  function hookStorage() {
+    // Sync from existing best keys into current player
+    var name = getName();
+    if (!name) return;
+    function num(k) { try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch(e) { return 0; } }
+    submitScore('snake', num('fw_snake_best'));
+    submitScore('moles', num('fw_mole_best'));
+    submitScore('pen', num('fw_pen_best'));
+    submitScore('quiz', num('fw_quiz'));
+    submitScore('guess', num('fw_guess_best'));
+    submitScore('daily', num('fw_daily_streak'));
+    submitScore('flag', num('fw_flag_score'));
+    var react = num('fw_react_best');
+    if (react > 0) submitScore('react', react);
+  }
+
+  // Patch localStorage.setItem to catch score updates
+  try {
+    var _set = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(k, v) {
+      _set(k, v);
+      var map = {
+        fw_snake_best: 'snake',
+        fw_mole_best: 'moles',
+        fw_pen_best: 'pen',
+        fw_quiz: 'quiz',
+        fw_guess_best: 'guess',
+        fw_daily_streak: 'daily',
+        fw_flag_score: 'flag',
+        fw_react_best: 'react'
+      };
+      if (map[k]) {
+        setTimeout(function() { submitScore(map[k], v); }, 0);
+      }
+    };
+  } catch (e) {}
+
+  function init() {
+    seedIfEmpty();
+    var input = document.getElementById('lbName');
+    var form = document.getElementById('lbForm');
+    if (input) input.value = getName();
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var n = setName(input.value);
+        if (!n) return;
+        ensurePlayer(n);
+        save(load().map(function(x){ return x; })); // touch
+        var pack = ensurePlayer(n);
+        pack.player.scores.total = calcTotal(pack.player.scores);
+        save(pack.list);
+        hookStorage();
+        render();
+      });
+    }
+    document.querySelectorAll('.lb-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.lb-tab').forEach(function(t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        currentTab = tab.getAttribute('data-lb') || 'total';
+        render();
+      });
+    });
+    hookStorage();
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<script>
+/* i18n ES <-> EN (exact phrase match, no broken partials) */
+(function() {
+  var PHRASES = {
+    "¡Bienvenido a FutbolX!": "Welcome to FutbolX!",
+    "Tu casa del fútbol: plantillas, estadios, clasificaciones, leyendas y el minijuego de penaltis. Entrena, compite y disfruta.": "Your football home: squads, stadiums, standings, legends and the penalty minigame. Train, compete and enjoy.",
+    "⚽ Entrar a la academia": "⚽ Enter the academy",
+    "Entrar a la academia": "Enter the academy",
+    "Categorías": "Categories",
+    "Competición": "Competition",
+    "Clasificación": "Standings",
+    "Saltar al contenido": "Skip to content",
+    "Adivina el jugador": "Guess the player",
+    "Adivina": "Guess",
+    "Academia Internacional de Fútbol": "International Football Academy",
+    "Academia Internacional": "International Academy",
+    "Tu juego, a otro": "Take your game to another",
+    "nivel": "level",
+    "FutbolX forma jugadores con visión global. Metodología profesional, entrenadores de alto nivel y una red internacional de oportunidades.": "FutbolX develops players with a global outlook. Professional methodology, top-level coaches and an international network of opportunities.",
+    "Únete ahora": "Join now",
+    "🏟️ Ambiente de estadio": "🏟️ Stadium atmosphere",
+    "⚽ Formación internacional": "⚽ International training",
+    "🏆 Pasión por competir": "🏆 Passion to compete",
+    "Ambiente de estadio": "Stadium atmosphere",
+    "Formación internacional": "International training",
+    "Pasión por competir": "Passion to compete",
+    "Bienvenido al estadio": "Welcome to the stadium",
+    "Pasión, formación y fútbol": "Passion, training and football",
+    "Explora los programas, conoce las categorías, descubre la plantilla y consulta cómo contactar con la academia.": "Explore programmes, see categories, discover the squad and find out how to contact the academy.",
+    "⚽ Formación": "⚽ Development",
+    "🏆 Competición": "🏆 Competition",
+    "Países representados": "Countries represented",
+    "Títulos internacionales": "International titles",
+    "Jugadores formados": "Players developed",
+    "Quiénes somos": "Who we are",
+    "Sobre FutbolX": "About FutbolX",
+    "Una academia con proyección internacional dedicada a formar futbolistas de élite.": "An internationally focused academy dedicated to developing elite footballers.",
+    "Información del apartado": "Section information",
+    "FutbolX apuesta por una formación completa: aprender a competir, respetar al rival y crecer como parte de un equipo.": "FutbolX is committed to complete development: learning to compete, respecting opponents and growing as part of a team.",
+    "Misión": "Mission",
+    "Acompañar el desarrollo de cada futbolista.": "Support every player's development.",
+    "Visión": "Vision",
+    "Crear un entorno donde talento y valores avancen juntos.": "Create an environment where talent and values grow together.",
+    "Valores": "Values",
+    "Respeto, compromiso, compañerismo y pasión.": "Respect, commitment, teamwork and passion.",
+    "Excelencia global, pasión local": "Global excellence, local passion",
+    "En FutbolX combinamos la mejor metodología europea con una visión internacional. Preparamos a jugadores no solo para competir, sino para destacar en cualquier liga del mundo.": "At FutbolX we combine the best European methodology with an international outlook. We prepare players not only to compete, but to stand out in any league in the world.",
+    "Nuestro cuerpo técnico cuenta con experiencia en clubes profesionales de Europa y América Latina. Cada jugador recibe un plan personalizado de desarrollo técnico, táctico, físico y mental.": "Our coaching staff has experience at professional clubs in Europe and Latin America. Every player receives a personalised technical, tactical, physical and mental development plan.",
+    "Visión internacional": "International vision",
+    "Red de contactos en más de 15 países": "Network of contacts in more than 15 countries",
+    "Resultados reales": "Real results",
+    "Jugadores en academias y clubes profesionales": "Players in academies and professional clubs",
+    "Staff profesional": "Professional staff",
+    "Entrenadores con experiencia de élite": "Coaches with elite-level experience",
+    "Seguimiento continuo": "Continuous tracking",
+    "Análisis individual y reportes a familias": "Individual analysis and reports for families",
+    "Nuestra filosofía": "Our philosophy",
+    "NUESTRA FILOSOFÍA": "OUR PHILOSOPHY",
+    "Formar personas, desarrollar futbolistas": "Build people, develop footballers",
+    "El proyecto combina aprendizaje deportivo, hábitos saludables, compañerismo y respeto. La evolución se revisa por objetivos, no solo por resultados.": "The project combines sporting learning, healthy habits, teamwork and respect. Progress is reviewed by goals, not only by results.",
+    "Identidad": "Identity",
+    "Juego valiente, solidario y con iniciativa.": "Brave, supportive play with initiative.",
+    "Formación": "Formation",
+    "Progreso técnico y táctico adaptado a cada etapa.": "Technical and tactical progress adapted to each stage.",
+    "Respeto, esfuerzo, disciplina y trabajo en equipo.": "Respect, effort, discipline and teamwork.",
+    "Lo que ofrecemos": "What we offer",
+    "Programas diseñados para cada etapa del desarrollo del futbolista.": "Programmes designed for every stage of a player's development.",
+    "Cada programa combina trabajo con balón, comprensión táctica y evaluación del progreso.": "Each programme combines ball work, tactical understanding and progress evaluation.",
+    "Técnica": "Technique",
+    "Control, pase, conducción y golpeo.": "Control, passing, dribbling and striking.",
+    "Táctica": "Tactics",
+    "Desmarques, presión, coberturas y transiciones.": "Movement, pressing, covering and transitions.",
+    "Preparación": "Preparation",
+    "Calentamiento, coordinación y recuperación.": "Warm-up, coordination and recovery.",
+    "Entrenamiento Regular": "Regular training",
+    "Sesiones semanales estructuradas por categorías de edad y nivel.": "Weekly sessions structured by age group and level.",
+    "Técnica individual": "Individual technique",
+    "Táctica colectiva": "Team tactics",
+    "Preparación física": "Physical preparation",
+    "Competición oficial": "Official competition",
+    "Campus Internacionales": "International camps",
+    "Intensivos de alto rendimiento con jugadores de diferentes países.": "High-performance intensives with players from different countries.",
+    "Campus de verano": "Summer camps",
+    "Clínicas especializadas": "Specialised clinics",
+    "Invitados profesionales": "Professional guests",
+    "Evaluación de rendimiento": "Performance evaluation",
+    "Análisis & Scouting": "Analysis & Scouting",
+    "Seguimiento personalizado y conexión con clubes internacionales.": "Personalised tracking and links with international clubs.",
+    "Análisis de vídeo": "Video analysis",
+    "Coaching 1 a 1": "1-to-1 coaching",
+    "Reportes de scouting": "Scouting reports",
+    "Oportunidades en el extranjero": "Opportunities abroad",
+    "Logros": "Achievements",
+    "Logros de todos los equipos": "Achievements of all teams",
+    "Palmarés e hitos de los clubes de Primera y Segunda División.": "Honours and milestones of First and Second Division clubs.",
+    "Participación en ligas y torneos.": "Participation in leagues and tournaments.",
+    "Seguimiento del desarrollo de los equipos.": "Tracking of team development.",
+    "Reconocer el esfuerzo colectivo y la mejora.": "Recognise collective effort and improvement.",
+    "Torneos Internacionales": "International tournaments",
+    "Indicadores de crecimiento": "Growth indicators",
+    "Mejora de habilidades y toma de decisiones.": "Skill improvement and decision-making.",
+    "Compromiso, juego asociativo y objetivos compartidos.": "Commitment, combination play and shared goals.",
+    "Participación en torneos y convivencia deportiva.": "Tournament participation and sporting coexistence.",
+    "Equipaciones": "Kits",
+    "Equipaciones de LaLiga": "LaLiga kits",
+    "Equipaciones oficiales de tres grandes de LaLiga: Real Madrid, Barcelona y Valencia.": "Official kits of three LaLiga giants: Real Madrid, Barcelona and Valencia.",
+    "Explorar equipaciones": "Explore kits",
+    "Colección FutbolX": "FutbolX collection",
+    "Primera equipación": "Home kit",
+    "Segunda equipación": "Away kit",
+    "Entrenamiento": "Training",
+    "Uniforme principal del equipo.": "Team's main kit.",
+    "Alternativa para partidos como visitante.": "Alternative for away matches.",
+    "Ropa cómoda para sesiones y calentamientos.": "Comfortable clothing for sessions and warm-ups.",
+    "Preparados para cada partido": "Ready for every match",
+    "Local": "Home",
+    "Visitante": "Away",
+    "Templos del fútbol": "Temples of football",
+    "Mejores estadios de LaLiga": "Best LaLiga stadiums",
+    "Haz clic en un estadio para ver aforo, inauguración, récords y datos del campo.": "Click a stadium to see capacity, opening year, records and pitch details.",
+    "Nuestros equipos": "Our teams",
+    "Desde la base hasta la élite. Formamos futbolistas en todas las etapas.": "From grassroots to elite. We develop players at every stage.",
+    "Explorar categorías": "Explore categories",
+    "Juego y fundamentos técnicos": "Play and technical fundamentals",
+    "Táctica básica y competición": "Basic tactics and competition",
+    "Alto nivel y proyección": "High level and progression",
+    "Preparación profesional": "Professional preparation",
+    "Los jugadores que más brillaron en la última jornada de competición.": "The players who shone brightest on the last matchday.",
+    "Primera División": "First Division",
+    "Segunda División": "Second Division",
+    "Cómo leer la tabla": "How to read the table",
+    "Claves de la clasificación": "Standings keys",
+    "Partidos jugados": "Matches played",
+    "Diferencia de goles": "Goal difference",
+    "Puntos": "Points",
+    "Clasificación actualizada · Jornada 17": "Standings updated · Matchday 17",
+    "Ranking de jugadores": "Player ranking",
+    "🏆 Ranking de jugadores": "🏆 Player ranking",
+    "Tus mejores marcas se guardan en este dispositivo. Elige un apodo y compite.": "Your best scores are saved on this device. Choose a nickname and compete.",
+    "Tu apodo": "Your nickname",
+    "Guardar apodo": "Save nickname",
+    "General": "Overall",
+    "Topos": "Whack-a-mole",
+    "Reacción": "Reaction",
+    "Banderas": "Flags",
+    "Racha diaria": "Daily streak",
+    "Arcade": "Arcade",
+    "Minijuegos": "Minigames",
+    "Elige un juego y ponte a prueba. Hay de fútbol y de todo un poco.": "Pick a game and test yourself. Football and more.",
+    "Clásico de la serpiente. Come, crece y no te choques.": "Classic snake. Eat, grow and don't crash.",
+    "Memoria": "Memory",
+    "Encuentra las parejas en el menor número de intentos.": "Find the pairs in as few tries as possible.",
+    "Cuando el panel se ponga verde… ¡haz clic lo antes posible!": "When the panel turns green… click as fast as you can!",
+    "Golpea los topos antes de que se escondan. 30 segundos.": "Hit the moles before they hide. 30 seconds.",
+    "Rápido": "Fast",
+    "Tres en raya": "Tic-tac-toe",
+    "Juega contra la CPU. ¿Puedes ganar o empatar?": "Play against the CPU. Can you win or draw?",
+    "Piedra, papel o tijera": "Rock, paper, scissors",
+    "Al mejor de varias rondas contra el bot.": "Best of several rounds against the bot.",
+    "Clásico": "Classic",
+    "El lanzamiento de penaltis realista de la academia.": "The academy's realistic penalty shoot-out.",
+    "Fútbol": "Football",
+    "Ruleta de retos": "Challenge wheel",
+    "Gira y completa el reto de fútbol que te toque.": "Spin and complete the football challenge you get.",
+    "Quiz de banderas": "Flag quiz",
+    "¿De qué país es esta bandera? Selecciones y más.": "Which country is this flag? National teams and more.",
+    "Memory de escudos": "Crest memory",
+    "Empareja los escudos de clubes de LaLiga.": "Match the crests of LaLiga clubs.",
+    "Desafío diario": "Daily challenge",
+    "Un reto nuevo cada día. ¡Mantén la racha!": "A new challenge every day. Keep the streak!",
+    "Flechas o WASD · en móvil desliza": "Arrows or WASD · swipe on mobile",
+    "Haz clic para empezar": "Click to start",
+    "Espera al verde. Si clicas antes, penalización.": "Wait for green. If you click early, penalty.",
+    "Tu turno": "Your turn",
+    "Elige tu jugada": "Choose your move",
+    "Pulsa girar para un reto": "Press spin for a challenge",
+    "Girar ruleta": "Spin the wheel",
+    "Hecho ✓": "Done ✓",
+    "Siguiente bandera": "Next flag",
+    "Nueva partida (otras banderas)": "New game (different flags)",
+    "Clic en la portería para apuntar · mantén para potencia": "Click the goal to aim · hold for power",
+    "Entrena tu definición": "Train your finishing",
+    "Minijuego: Penaltis": "Minigame: Penalties",
+    "Vista desde detrás del lanzador. Carrera, potencia, efecto y portero realista.": "View from behind the taker. Run-up, power, curve and a realistic keeper.",
+    "Tu equipo": "Your team",
+    "Rival": "Opponent",
+    "Fácil": "Easy",
+    "Difícil": "Hard",
+    "⚽ Empezar tanda de penaltis": "⚽ Start penalty shoot-out",
+    "Volver": "Back",
+    "Reiniciar": "Restart",
+    "Otro penalti": "Another penalty",
+    "Interactúa": "Interact",
+    "Habla con un jugador": "Talk to a player",
+    "Selecciona cualquier jugador de la plantilla y chatea con él.": "Select any squad player and chat with them.",
+    "Selecciona un jugador de la lista para empezar a chatear": "Select a player from the list to start chatting",
+    "Jugadores": "Players",
+    "Enviar": "Send",
+    "Escribe tu mensaje...": "Type your message...",
+    "Escribe tu pregunta…": "Type your question…",
+    "Online · Pregúntame de fútbol, LaLiga, reglas o de esta web": "Online · Ask me about football, LaLiga, rules or this site",
+    "Alineación": "Line-up",
+    "XI de la jornada": "Team of the matchday",
+    "Monta tu once ideal, elige formación y guárdalo en este dispositivo.": "Build your ideal eleven, pick a formation and save it on this device.",
+    "Plantilla": "Squad",
+    "Toca una posición en el campo y elige jugador.": "Tap a position on the pitch and choose a player.",
+    "Buscar jugador…": "Search player…",
+    "Guardar XI": "Save XI",
+    "Partidos": "Matches",
+    "Calendario y resultados": "Fixtures and results",
+    "Consulta resultados y próximos partidos.": "Check results and upcoming matches.",
+    "Próximos": "Upcoming",
+    "Playoffs de Ascenso": "Promotion Playoffs",
+    "Cuartos de final": "Quarter-finals",
+    "Semifinales": "Semi-finals",
+    "Final": "Final",
+    "Por decidir": "TBD",
+    "Campeón": "Champion",
+    "Simular todo el cuadro": "Simulate the whole bracket",
+    "Fútbol Quiz": "Football Quiz",
+    "5 preguntas sobre LaLiga y el fútbol mundial.": "5 questions about LaLiga and world football.",
+    "¿Qué club tiene más Champions League?": "Which club has the most Champions League titles?",
+    "Leyendas del Fútbol": "Football Legends",
+    "Los nombres que marcaron una época.": "The names that defined an era.",
+    "3 Mundiales · Brasil · El Rey del fútbol": "3 World Cups · Brazil · The King of football",
+    "Mundial 86 · Argentina · Mano de Dios": "1986 World Cup · Argentina · Hand of God",
+    "2 Mundiales · El Fenómeno": "2 World Cups · The Phenomenon",
+    "Ajax · Barça · Fútbol total": "Ajax · Barça · Total football",
+    "Real Madrid · 5 Copas de Europa seguidas": "Real Madrid · 5 European Cups in a row",
+    "Tu espacio": "Your space",
+    "Personaliza tu experiencia FutbolX (demostración local).": "Customise your FutbolX experience (local demo).",
+    "Noticias": "News",
+    "Últimas noticias del fútbol": "Latest football news",
+    "Pulsa «Actualizar noticias» para cargar titulares.": "Press “Refresh news” to load headlines.",
+    "Actualizar noticias": "Refresh news",
+    "Noche europea en el Bernabéu": "European night at the Bernabéu",
+    "El Madrid busca otro título continental ante un rival de primer nivel.": "Madrid chase another continental title against a top-level rival.",
+    "La Masia sigue produciendo talento": "La Masia keeps producing talent",
+    "Los jóvenes del Barça vuelven a ser protagonistas en LaLiga.": "Barça's young players are protagonists in LaLiga again.",
+    "Playoffs de ascenso al rojo vivo": "Promotion playoffs on fire",
+    "La pelea por subir a Primera no da tregua en las últimas jornadas.": "The fight for promotion to the top flight does not let up in the final matchdays.",
+    "Hablemos": "Let's talk",
+    "Contacto": "Contact",
+    "¿Listo para dar el siguiente paso? Escríbenos y te responderemos en menos de 24 horas.": "Ready for the next step? Write to us and we will reply within 24 hours.",
+    "Explorar contacto": "Explore contact",
+    "Información y próximos pasos": "Information and next steps",
+    "Consulta": "Enquiry",
+    "Cuéntanos qué programa te interesa.": "Tell us which programme interests you.",
+    "Orientación": "Guidance",
+    "Te explicaremos las categorías y opciones.": "We will explain categories and options.",
+    "Visita": "Visit",
+    "Pregunta por las instalaciones y sesiones de prueba.": "Ask about facilities and trial sessions.",
+    "Da el primer paso": "Take the first step",
+    "¿Quieres conocer la academia?": "Want to get to know the academy?",
+    "1. Cuéntanos": "1. Tell us",
+    "Indica tu edad deportiva, posición e intereses.": "Tell us your playing age, position and interests.",
+    "2. Te orientamos": "2. We guide you",
+    "Te explicaremos los grupos y opciones disponibles.": "We will explain available groups and options.",
+    "3. Ven a conocernos": "3. Come visit us",
+    "Consulta la posibilidad de una sesión de prueba.": "Ask about a trial session.",
+    "Nuestra sede": "Our venue",
+    "Academia FutbolX · instalaciones de entrenamiento y partidos.": "FutbolX Academy · training and match facilities.",
+    "Dirección:": "Address:",
+    "Horario oficina:": "Office hours:",
+    "Entrenamientos:": "Training sessions:",
+    "Metro / Bus:": "Metro / Bus:",
+    "Lun–Vie 10:00–19:00": "Mon–Fri 10:00–19:00",
+    "Lun–Sáb (por categorías)": "Mon–Sat (by age group)",
+    "Zona Estadio Metropolitano": "Metropolitano Stadium area",
+    "Abrir en el mapa →": "Open in map →",
+    "Estamos aquí para ti": "We are here for you",
+    "Si tienes dudas sobre nuestros programas, horarios o quieres concertar una prueba, no dudes en contactarnos.": "If you have questions about our programmes, schedules or want to book a trial, get in touch.",
+    "Ubicación": "Location",
+    "28040 Madrid, España": "28040 Madrid, Spain",
+    "Teléfono": "Phone",
+    "Sáb: 9:00 - 14:00": "Sat: 9:00 - 14:00",
+    "Completa el formulario y prepara tu consulta. La web está en modo demostración y todavía no envía datos a un servidor.": "Fill in the form and prepare your enquiry. The site is in demo mode and does not send data to a server yet.",
+    "Prueba de acceso": "Trial session",
+    "© 2026 FutbolX. Todos los derechos reservados.": "© 2026 FutbolX. All rights reserved.",
+    "Títulos Liga": "League titles",
+    "Estrellas del equipo": "Team stars",
+    "Ver jugadores en chat": "See players in chat",
+    "Logros y títulos": "Achievements and titles",
+    "años": "years",
+    "Bio del jugador...": "Player bio...",
+    "Inicio": "Home",
+    "Academia": "Academy",
+    "Juegos": "Games",
+    "Comunidad": "Community",
+    "Nosotros": "About us",
+    "Servicios": "Services",
+    "Estadios": "Stadiums",
+    "XI ideal": "Ideal XI",
+    "Playoffs": "Playoffs",
+    "Quiz": "Quiz",
+    "Penaltis": "Penalties",
+    "Chat": "Chat",
+    "Leyendas": "Legends",
+    "Perfil": "Profile",
+    "Kits": "Kits",
+    "Liga": "League",
+    "Puzzle": "Puzzle",
+    "Reflejos": "Reflexes",
+    "Estrategia": "Strategy",
+    "Penaltis FutbolX": "FutbolX Penalties",
+    "¡Correcto!": "Correct!",
+    "¡Perfecto! 8/8. +8 pts al ranking.": "Perfect! 8/8. +8 pts to the ranking.",
+    "Cargando ranking…": "Loading ranking…",
+    "Aún no hay puntuaciones. Juega y guarda tu apodo.": "No scores yet. Play and save your nickname.",
+    "Jugador": "Player",
+    "Ver ficha completa →": "View full profile →",
+    "Explorar nosotros": "Explore about us",
+    "Explorar plantilla": "Explore squad",
+    "Explorar clasificación": "Explore standings",
+    "Explorar chat": "Explore chat",
+    "Organización del equipo": "Team organisation",
+    "Una plantilla, muchas funciones": "One squad, many roles",
+    "Porteros": "Goalkeepers",
+    "Defensas y medios": "Defenders and midfielders",
+    "Delanteros": "Forwards",
+    "Colocación, reflejos, juego aéreo y salida de balón.": "Positioning, reflexes, aerial ability and distribution.",
+    "Anticipación, coberturas, circulación y equilibrio.": "Anticipation, covering, circulation and balance.",
+    "Desmarques, asociación, presión y finalización.": "Movement, combination, pressing and finishing.",
+    "Haz clic en cualquier jugador para ver su ficha completa.": "Click any player to see their full profile.",
+    "Conoce a los jugadores": "Meet the players",
+    "Nombre": "Name",
+    "Mensaje": "Message",
+    "Interés": "Interest",
+    "Enviar mensaje": "Send message",
+    "Tu nombre": "Your name",
+    "Cuéntanos un poco más...": "Tell us a bit more...",
+    "Cuéntanos": "Tell us",
+    "Te orientamos": "We guide you",
+    "Ven a conocernos": "Come visit us",
+    "Equipo": "Team",
+    "Aforo": "Capacity",
+    "Inauguración": "Opened",
+    "Récord": "Record",
+    "Césped": "Pitch",
+    "Dimensiones": "Dimensions",
+    "Ver más": "See more",
+    "Cerrar": "Close",
+    "Guardar": "Save",
+    "Cancelar": "Cancel",
+    "Siguiente": "Next",
+    "Anterior": "Previous",
+    "Continuar": "Continue",
+    "Empezar": "Start",
+    "Resultados": "Results",
+    "Calendario": "Calendar",
+    "Jornada": "Matchday",
+    "Empate": "Draw",
+    "Victoria": "Win",
+    "Derrota": "Loss",
+    "Goles": "Goals",
+    "Asistencias": "Assists",
+    "Nota": "Rating",
+    "Edad": "Age",
+    "Nacionalidad": "Nationality",
+    "Pie dominante": "Preferred foot",
+    "Posición": "Position",
+    "Categoría": "Category",
+    "Derecho": "Right",
+    "Izquierdo": "Left",
+    "Ambos": "Both",
+    "Delantero": "Forward",
+    "Centrocampista": "Midfielder",
+    "Extremo": "Winger",
+    "Portero": "Goalkeeper",
+    "Lateral": "Full-back",
+    "Central": "Centre-back",
+    "Mediapunta": "Attacking midfielder",
+    "Ver logros": "View achievements",
+    "Descubrir FutbolX": "Discover FutbolX",
+    "Guía de la clasificación": "Standings guide",
+    "Haz clic en un equipo para ver sus logros y estrellas.": "Click a team to see achievements and stars.",
+    "Clasificación de LaLiga EA Sports y LaLiga Hypermotion. Haz clic en un equipo para ver sus logros y estrellas.": "LaLiga EA Sports and LaLiga Hypermotion standings. Click a team to see achievements and stars.",
+    "España": "Spain",
+    "Francia": "France",
+    "Alemania": "Germany",
+    "Italia": "Italy",
+    "Portugal": "Portugal",
+    "Países Bajos": "Netherlands",
+    "Bélgica": "Belgium",
+    "Inglaterra": "England",
+    "Escocia": "Scotland",
+    "Gales": "Wales",
+    "Irlanda": "Ireland",
+    "Suiza": "Switzerland",
+    "Austria": "Austria",
+    "Polonia": "Poland",
+    "Chequia": "Czechia",
+    "Eslovaquia": "Slovakia",
+    "Hungría": "Hungary",
+    "Rumanía": "Romania",
+    "Bulgaria": "Bulgaria",
+    "Grecia": "Greece",
+    "Croacia": "Croatia",
+    "Serbia": "Serbia",
+    "Bosnia y Herzegovina": "Bosnia and Herzegovina",
+    "Eslovenia": "Slovenia",
+    "Montenegro": "Montenegro",
+    "Albania": "Albania",
+    "Macedonia del Norte": "North Macedonia",
+    "Kosovo": "Kosovo",
+    "Suecia": "Sweden",
+    "Noruega": "Norway",
+    "Dinamarca": "Denmark",
+    "Finlandia": "Finland",
+    "Islandia": "Iceland",
+    "Estonia": "Estonia",
+    "Letonia": "Latvia",
+    "Lituania": "Lithuania",
+    "Ucrania": "Ukraine",
+    "Bielorrusia": "Belarus",
+    "Moldavia": "Moldova",
+    "Rusia": "Russia",
+    "Turquía": "Turkey",
+    "Chipre": "Cyprus",
+    "Malta": "Malta",
+    "Luxemburgo": "Luxembourg",
+    "Andorra": "Andorra",
+    "Brasil": "Brazil",
+    "Argentina": "Argentina",
+    "Uruguay": "Uruguay",
+    "Paraguay": "Paraguay",
+    "Chile": "Chile",
+    "Bolivia": "Bolivia",
+    "Perú": "Peru",
+    "Ecuador": "Ecuador",
+    "Colombia": "Colombia",
+    "Venezuela": "Venezuela",
+    "México": "Mexico",
+    "Estados Unidos": "United States",
+    "Canadá": "Canada",
+    "Costa Rica": "Costa Rica",
+    "Panamá": "Panama",
+    "Guatemala": "Guatemala",
+    "Honduras": "Honduras",
+    "El Salvador": "El Salvador",
+    "Nicaragua": "Nicaragua",
+    "Cuba": "Cuba",
+    "República Dominicana": "Dominican Republic",
+    "Jamaica": "Jamaica",
+    "Trinidad y Tobago": "Trinidad and Tobago",
+    "Haití": "Haiti",
+    "Marruecos": "Morocco",
+    "Argelia": "Algeria",
+    "Túnez": "Tunisia",
+    "Libia": "Libya",
+    "Egipto": "Egypt",
+    "Sudán": "Sudan",
+    "Senegal": "Senegal",
+    "Nigeria": "Nigeria",
+    "Ghana": "Ghana",
+    "Costa de Marfil": "Ivory Coast",
+    "Camerún": "Cameroon",
+    "Malí": "Mali",
+    "Burkina Faso": "Burkina Faso",
+    "Guinea": "Guinea",
+    "Sudáfrica": "South Africa",
+    "Angola": "Angola",
+    "Mozambique": "Mozambique",
+    "Kenia": "Kenya",
+    "Etiopía": "Ethiopia",
+    "Tanzania": "Tanzania",
+    "Uganda": "Uganda",
+    "RD del Congo": "DR Congo",
+    "Congo": "Congo",
+    "Ruanda": "Rwanda",
+    "Japón": "Japan",
+    "Corea del Sur": "South Korea",
+    "Corea del Norte": "North Korea",
+    "China": "China",
+    "Taiwán": "Taiwan",
+    "Mongolia": "Mongolia",
+    "India": "India",
+    "Pakistán": "Pakistan",
+    "Bangladés": "Bangladesh",
+    "Sri Lanka": "Sri Lanka",
+    "Nepal": "Nepal",
+    "Tailandia": "Thailand",
+    "Vietnam": "Vietnam",
+    "Camboya": "Cambodia",
+    "Malasia": "Malaysia",
+    "Singapur": "Singapore",
+    "Indonesia": "Indonesia",
+    "Filipinas": "Philippines",
+    "Arabia Saudí": "Saudi Arabia",
+    "Emiratos Árabes": "United Arab Emirates",
+    "Catar": "Qatar",
+    "Kuwait": "Kuwait",
+    "Baréin": "Bahrain",
+    "Omán": "Oman",
+    "Irak": "Iraq",
+    "Irán": "Iran",
+    "Israel": "Israel",
+    "Jordania": "Jordan",
+    "Líbano": "Lebanon",
+    "Siria": "Syria",
+    "Kazajistán": "Kazakhstan",
+    "Uzbekistán": "Uzbekistan",
+    "Georgia": "Georgia",
+    "Armenia": "Armenia",
+    "Azerbaiyán": "Azerbaijan",
+    "Australia": "Australia",
+    "Nueva Zelanda": "New Zealand",
+    "Fiyi": "Fiji",
+    "Papúa Nueva Guinea": "Papua New Guinea",
+    "Samoa": "Samoa",
+  };
+
+  var originalsText = new WeakMap();
+  var originalsAttr = new WeakMap();
+  var applying = false;
+  var pendingTimer = null;
+  var EN2ES = {};
+  Object.keys(PHRASES).forEach(function(k) { EN2ES[PHRASES[k]] = k; });
+
+  function trToEn(s) {
+    if (s == null) return s;
+    var t = String(s);
+    var key = t.trim();
+    if (!key) return t;
+    if (PHRASES[key]) return t.replace(key, PHRASES[key]);
+    return t;
+  }
+  function trToEs(s) {
+    if (s == null) return s;
+    var t = String(s);
+    var key = t.trim();
+    if (!key) return t;
+    if (EN2ES[key]) return t.replace(key, EN2ES[key]);
+    return t;
+  }
+
+  function rememberOriginal(node, value) {
+    if (originalsText.has(node)) return originalsText.get(node);
+    // If value is already English, store Spanish equivalent when possible
+    var key = String(value).trim();
+    var base = value;
+    if (EN2ES[key]) {
+      base = String(value).replace(key, EN2ES[key]);
+    }
+    originalsText.set(node, base);
+    return base;
+  }
+
+  function apply(lang) {
+    applying = true;
+    if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+    var toEn = lang === 'en';
+    document.documentElement.setAttribute('lang', toEn ? 'en' : 'es');
+    document.documentElement.setAttribute('data-lang', toEn ? 'en' : 'es');
+    try { localStorage.setItem('fx_lang', toEn ? 'en' : 'es'); } catch (e) {}
+    var btn = document.getElementById('langToggle');
+    if (btn) {
+      btn.textContent = toEn ? 'ES' : 'EN';
+      btn.setAttribute('aria-label', toEn ? 'Switch to Spanish' : 'Cambiar a inglés');
+      btn.title = toEn ? 'Switch to Spanish' : 'Cambiar a inglés';
+    }
+    function walk(node) {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        var base = rememberOriginal(node, node.nodeValue);
+        node.nodeValue = toEn ? trToEn(base) : base;
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      if (node.id === 'langToggle' || node.id === 'themeToggle') return;
+      ['placeholder', 'title', 'aria-label', 'alt'].forEach(function(attr) {
+        if (!node.hasAttribute || !node.hasAttribute(attr)) return;
+        if (!originalsAttr.has(node)) originalsAttr.set(node, {});
+        var bag = originalsAttr.get(node);
+        if (bag[attr] === undefined) {
+          var cur = node.getAttribute(attr);
+          var k = String(cur || '').trim();
+          bag[attr] = EN2ES[k] ? String(cur).replace(k, EN2ES[k]) : cur;
+        }
+        var baseA = bag[attr];
+        node.setAttribute(attr, toEn ? trToEn(baseA) : baseA);
+      });
+      Array.prototype.forEach.call(node.childNodes, walk);
+    }
+    walk(document.body);
+    applying = false;
+  }
+
+  function init() {
+    var saved = 'es';
+    try { saved = localStorage.getItem('fx_lang') || 'es'; } catch (e) {}
+    if (saved !== 'en' && saved !== 'es') saved = 'es';
+    apply(saved);
+    var btn = document.getElementById('langToggle');
+    if (btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var cur = document.documentElement.getAttribute('data-lang') || document.documentElement.getAttribute('lang') || 'es';
+        var next = cur === 'en' ? 'es' : 'en';
+        apply(next);
+      });
+    }
+    var obs = new MutationObserver(function() {
+      if (applying) return;
+      if ((document.documentElement.getAttribute('data-lang') || 'es') !== 'en') return;
+      if (pendingTimer) clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(function() {
+        pendingTimer = null;
+        if ((document.documentElement.getAttribute('data-lang') || 'es') === 'en') apply('en');
+      }, 120);
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>
