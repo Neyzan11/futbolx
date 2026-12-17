@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FutbolX | Academia Internacional de Fútbol</title>
-    <meta name="description" content="FutbolX: academia internacional de fútbol. Descubre nuestros programas, categorías, plantilla y metodología de formación.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><meta property="og:title" content="FutbolX | Academia Internacional de Fútbol"><meta property="og:type" content="website"><meta name="description" content="FutbolX: academia internacional de fútbol. Descubre nuestros programas, categorías, plantilla y metodología de formación.">
     <meta name="theme-color" content="#07060c" id="metaThemeColor">
     <meta name="color-scheme" content="dark light">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2952,6 +2952,7 @@ body::after {
             <a href="#inicio" class="logo">Futbol<span>X</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#inicio">Inicio</a></li>
+                <li><a href="tienda.html">Tienda</a></li>
                 <li class="nav-item has-sub">
                     <button type="button" class="nav-sub-btn" aria-expanded="false">Academia</button>
                     <ul class="nav-sub">
@@ -4271,7 +4272,7 @@ body::after {
             <div class="section-header">
                 <span class="label">Actualidad</span>
                 <h2>Noticias</h2>
-                <p>El bot de FutbolX te trae los últimos titulares del fútbol. Elige fuente y actualiza.</p>
+                <p>La actualidad del fútbol: LaLiga, Champions y más. Elige fuente en el bot o consulta todas las noticias.</p>
             </div>
 
             <div class="news-bot-bar">
@@ -4295,29 +4296,7 @@ body::after {
                 </div>
             </div>
             <p class="news-bot-status" id="newsBotStatus" aria-live="polite">Pulsa «Actualizar noticias» para cargar titulares.</p>
-            <div class="news-grid" id="newsGrid">
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=500&q=80" alt="">
-                    <div class="body">
-                        <h4>Noche europea en el Bernabéu</h4>
-                        <p>El Madrid busca otro título continental ante un rival de primer nivel.</p>
-                    </div>
-                </div>
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=500&q=80" alt="">
-                    <div class="body">
-                        <h4>La Masia sigue produciendo talento</h4>
-                        <p>Los jóvenes del Barça vuelven a ser protagonistas en LaLiga.</p>
-                    </div>
-                </div>
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=500&q=80" alt="">
-                    <div class="body">
-                        <h4>Playoffs de ascenso al rojo vivo</h4>
-                        <p>La pelea por subir a Primera no da tregua en las últimas jornadas.</p>
-                    </div>
-                </div>
-            </div>
+            <div class="news-grid" id="newsGrid"><div class="news-card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=500&q=80" alt="Jugadores disputando un balón en un partido" loading="lazy"><div class="body"><h4><a href="noticias.html#n1" style="color:inherit;text-decoration:none">Real Madrid golea 5-0 a Osasuna y se mantiene a ocho puntos del Barça</a></h4><p style="font-size:.85rem;opacity:.8"><time datetime="2026-12-13">13 de diciembre de 2026</time> · Por Redacción FutbolX</p><p>El equipo de Mourinho se despide del Bernabéu en 2026 con una goleada en la jornada 16.</p></div></div><div class="news-card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=500&q=80" alt="Portero parando un balón" loading="lazy"><div class="body"><h4><a href="noticias.html#n2" style="color:inherit;text-decoration:none">Jornada 16 de LaLiga: resultados y empates con sabor a Valencia</a></h4><p style="font-size:.85rem;opacity:.8"><time datetime="2026-12-13">13 de diciembre de 2026</time> · Por Redacción FutbolX</p><p>Atlético y Valencia empataron 2-2 en una jornada con varios empates.</p></div></div><div class="news-card"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=500&q=80" alt="Equipo celebrando un gol en el campo" loading="lazy"><div class="body"><h4><a href="noticias.html#n3" style="color:inherit;text-decoration:none">El Barça arrasa en Málaga: 0-6 y once puntos de ventaja</a></h4><p style="font-size:.85rem;opacity:.8"><time datetime="2026-12-12">12 de diciembre de 2026</time> · Por Redacción FutbolX</p><p>El líder golpea en La Rosaleda y llega a 48 puntos en la jornada 16.</p></div></div></div><p style="text-align:center;margin-top:1.5rem"><a class="btn btn-primary" href="noticias.html">Ver todas las noticias</a></p>
         </div>
 </section>
 
@@ -4404,7 +4383,7 @@ body::after {
                         <div><h4>Horario</h4><p>Lun - Vie: 9:00 - 20:00<br>Sáb: 9:00 - 14:00</p></div>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+                <form class="contact-form" id="contactForm" novalidate data-endpoint="" onsubmit="handleSubmit(event)">
                     <p class="form-note">Completa el formulario y prepara tu consulta. La web está en modo demostración y todavía no envía datos a un servidor.</p>
                     <div class="form-row">
                         <div class="form-group">
@@ -4430,7 +4409,7 @@ body::after {
                         <label for="mensaje">Mensaje</label>
                         <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos un poco más..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <div class="hp" aria-hidden="true"><label>No rellenar<input name="website" tabindex="-1" autocomplete="off"></label></div><label style="display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" name="privacidad" required style="width:auto;margin-top:.3rem"><span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label><button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
                         Enviar mensaje
                     </button>
                 </form>
@@ -4439,34 +4418,7 @@ body::after {
     </section>
 
     <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Futbol<span>X</span></div>
-                <ul class="footer-links">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#logros">Logros</a></li>
-                    <li><a href="#equipaciones">Equipaciones</a></li>
-                    <li><a href="#estadios">Estadios</a></li>
-                    <li><a href="#categorias">Categorías</a></li>
-                    <li><a href="#mvp">MVP</a></li>
-                    <li><a href="#clasificacion">Clasificación</a></li>
-                    
-                    <li><a href="#partidos">Partidos</a></li>
-                    <li><a href="#quiz">Quiz</a></li>
-                    <li><a href="#leyendas">Leyendas</a></li>
-                    <li><a href="#perfil">Perfil</a></li>
-                    <li><a href="#chat">Chat</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </div>
-            <div class="footer-bottom">
-                © 2026 FutbolX. Todos los derechos reservados.
-            </div>
-        </div>
-    </footer>
+    <footer></footer>
 
     </main>
 
@@ -10364,5 +10316,5 @@ body::after {
   else init();
 })();
 </script>
-</body>
+<script src="site.js"></script></body>
 </html>
